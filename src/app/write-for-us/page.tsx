@@ -9,7 +9,7 @@ import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 const baseUrl = getSiteBaseUrl();
 
 export const metadata: Metadata = {
-  title: 'Write For Us | Nutrition & Clean Snacking Contributors | GudTree',
+  title: { absolute: 'Write For Us | Nutrition & Clean Snacking Contributors | GudTree' },
   description:
     'Contribute nutrition essays, packaged snack label audits, dietitian perspectives, and patient-friendly meal guides to GudTree.',
   alternates: { canonical: `${baseUrl}/write-for-us` },
@@ -20,12 +20,14 @@ export const metadata: Metadata = {
     url: `${baseUrl}/write-for-us`,
     siteName: 'GudTree',
     type: 'website',
+    images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: 'Write For GudTree' }],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Write For Us | GudTree',
     description:
       'Submit nutrition guides, clean-label food audits, and dietitian insights to GudTree editors.',
+    images: [`${baseUrl}/icon.png`],
   },
 };
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { useSearchParams, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Search, X, Bookmark, Clock, BookOpen } from 'lucide-react';
 import { Article, Category } from '@/types';
 import { CATEGORIES as INITIAL_CATEGORIES } from '@/data/categories';
@@ -50,7 +50,6 @@ export default function GudTreeArchiveClient({
   initialArticles,
   initialCategories,
 }: GudTreeArchiveClientProps = {}) {
-  const searchParams = useSearchParams();
   const pathname = usePathname();
 
   const [articles] = useState<Article[]>(initialArticles || []);
@@ -60,8 +59,6 @@ export default function GudTreeArchiveClient({
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
 
   const resolveInitialCategory = () => {
-    const paramCat = searchParams.get('category');
-    if (paramCat) return paramCat.toLowerCase().trim();
     const pathCatMatch = pathname?.match(/^\/category\/([^/?#]+)/i);
     if (pathCatMatch?.[1]) return decodeURIComponent(pathCatMatch[1]).toLowerCase();
     return initialCategory ? initialCategory.toLowerCase().trim() : 'all';
@@ -70,8 +67,20 @@ export default function GudTreeArchiveClient({
   const [activeCategory, setActiveCategory] = useState<string>(resolveInitialCategory);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
-  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
-  const [visibleCount, setVisibleCount] = useState<number>(12);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState<number>(24);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramCat = params.get('category');
+      if (paramCat) setActiveCategory(paramCat.toLowerCase().trim());
+      const paramQ = params.get('q');
+      if (paramQ) setSearchQuery(paramQ);
+    } catch {
+      // ignore URL parsing errors
+    }
+  }, []);
 
   useEffect(() => {
     try {

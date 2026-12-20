@@ -37,11 +37,12 @@ import GudTreeFooter from '@/components/gudtree/GudTreeFooter';
 import Analytics from '@/components/Analytics';
 import MainWrapper from '@/components/MainWrapper';
 import FaviconManager from '@/components/FaviconManager';
+import { getSiteBaseUrl } from '@/lib/siteUrl';
+
+const siteBaseUrl = getSiteBaseUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gudtree.in'
-  ),
+  metadataBase: new URL(siteBaseUrl),
   title: {
     default: 'GudTree | Clean Eating, Healthy Snacking & Nutrition for India',
     template: '%s | GudTree',

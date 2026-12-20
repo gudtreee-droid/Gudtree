@@ -1,10 +1,39 @@
 import React from 'react';
+import { Metadata } from 'next';
 import { getArticleSummaries } from '@/data/db';
 import { getArticlesFromDB } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
 import { BLOG_SHELF_TABS } from '@/data/blogShelfTabs';
+import { getSiteBaseUrl } from '@/lib/siteUrl';
 import GudTreeHomeView from '@/components/gudtree/GudTreeHomeView';
 import { Article } from '@/types';
+
+const baseUrl = getSiteBaseUrl();
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'GudTree | Clean Eating, Healthy Snacking & Nutrition for India',
+  },
+  description:
+    'GudTree is India’s clean snacking and food label audit publication—delivering zero-palm-oil swaps, low-GI diabetes guides, PCOS nutrition, and gut health reviews.',
+  alternates: { canonical: baseUrl },
+  openGraph: {
+    title: 'GudTree | Clean Eating, Healthy Snacking & Nutrition for India',
+    description:
+      'Independent food label audits, zero-palm-oil snack swaps, low-GI diabetes guides, and desi nutrition frameworks for Indian households.',
+    url: baseUrl,
+    siteName: 'GudTree',
+    type: 'website',
+    images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: 'GudTree' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GudTree | Clean Eating, Healthy Snacking & Nutrition for India',
+    description:
+      'Independent food label audits, zero-palm-oil snack swaps, and desi nutrition frameworks for Indian households.',
+    images: [`${baseUrl}/icon.png`],
+  },
+};
 
 function selectInitialHomeArticles(allArticles: Article[]): Article[] {
   const picked = new Map<string, Article>();

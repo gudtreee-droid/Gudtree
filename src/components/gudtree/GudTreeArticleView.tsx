@@ -987,7 +987,11 @@ export default function GudTreeArticleView({
                   className="pt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12.5px] sm:text-[13px] font-medium"
                   style={{ color: activeTheme.muted }}
                 >
-                  <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: activeTheme.text }}>
+                  <Link
+                    href="/editorial-policy"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:underline no-underline"
+                    style={{ color: activeTheme.text }}
+                  >
                     <span className="w-5 h-5 rounded-full bg-[#102A56] text-[#E5F36D] text-[10px] font-bold inline-flex items-center justify-center shrink-0">
                       {authorInitial}
                     </span>
@@ -997,24 +1001,36 @@ export default function GudTreeArticleView({
                         ({article.authorRole})
                       </span>
                     )}
-                  </span>
-                  <span className="opacity-35">&bull;</span>
-                  <Link
-                    href="/editorial-policy"
-                    className="inline-flex items-center gap-1 text-[#15803D] font-semibold hover:underline no-underline"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                    <span>
-                      Reviewed by {article.reviewedBy || 'Dr. Radhika Sen, MBBS, DNB'}
-                    </span>
                   </Link>
+                  {article.reviewedBy && (
+                    <>
+                      <span className="opacity-35">&bull;</span>
+                      <Link
+                        href="/editorial-policy"
+                        className="inline-flex items-center gap-1 text-[#15803D] font-semibold hover:underline no-underline"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                        <span>Reviewed by {article.reviewedBy}</span>
+                      </Link>
+                    </>
+                  )}
                   <span className="opacity-35">&bull;</span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-[#DA440D]" />
-                    <time dateTime={article.updatedDate || article.publishDate || article.date}>
-                      Updated {formatNfDate(article.updatedDate || article.date)}
+                    <time dateTime={article.publishDate || article.date}>
+                      Published {formatNfDate(article.publishDate || article.date)}
                     </time>
                   </span>
+                  {article.updatedDate && article.updatedDate !== (article.publishDate || article.date) && (
+                    <>
+                      <span className="opacity-35">&bull;</span>
+                      <span className="inline-flex items-center gap-1">
+                        <time dateTime={article.updatedDate}>
+                          Updated {formatNfDate(article.updatedDate)}
+                        </time>
+                      </span>
+                    </>
+                  )}
                   <span className="opacity-35">&bull;</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-[#0944BA]" />
@@ -1401,13 +1417,15 @@ export default function GudTreeArticleView({
                         Written by {authorName}
                         {article.authorRole ? ` — ${article.authorRole}` : ''}
                       </div>
-                      <div style={{ color: activeTheme.muted }}>
-                        Reviewed by{' '}
-                        <strong style={{ color: activeTheme.text }}>
-                          {article.reviewedBy || 'Dr. Radhika Sen, MBBS, DNB'}
-                        </strong>{' '}
-                        ({article.reviewedByRole || 'Clinical Nutrition & Metabolic Health Reviewer'})
-                      </div>
+                      {article.reviewedBy && (
+                        <div style={{ color: activeTheme.muted }}>
+                          Reviewed by{' '}
+                          <strong style={{ color: activeTheme.text }}>
+                            {article.reviewedBy}
+                          </strong>
+                          {article.reviewedByRole ? ` (${article.reviewedByRole})` : ''}
+                        </div>
+                      )}
                     </div>
                   </div>
                   <Link

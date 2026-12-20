@@ -9,7 +9,7 @@ import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 const baseUrl = getSiteBaseUrl();
 
 export const metadata: Metadata = {
-  title: 'Editorial Policy, Audit Methodology & Nutrition Review Board | GudTree',
+  title: { absolute: 'Editorial Policy, Audit Methodology & Nutrition Review Board | GudTree' },
   description:
     'How GudTree audits Indian packaged food labels, verifies clinical nutrition facts with doctors and dietitians, and maintains 100% zero-sponsorship independence.',
   alternates: { canonical: `${baseUrl}/editorial-policy` },
@@ -20,6 +20,14 @@ export const metadata: Metadata = {
     url: `${baseUrl}/editorial-policy`,
     siteName: 'GudTree',
     type: 'website',
+    images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: 'GudTree Editorial Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Editorial Policy & Nutrition Review Board | GudTree',
+    description:
+      'Transparent food label audit methodology, ICMR-NIN & FSSAI citation standards, and medical review board credentials at GudTree.',
+    images: [`${baseUrl}/icon.png`],
   },
 };
 

@@ -8,7 +8,7 @@ import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 const baseUrl = getSiteBaseUrl();
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | GudTree',
+  title: { absolute: 'Terms of Service | GudTree' },
   description:
     'Read the Terms of Service governing nutrition guides, snack audits, content rights, and readership across GudTree.',
   alternates: { canonical: `${baseUrl}/terms` },
@@ -19,6 +19,14 @@ export const metadata: Metadata = {
     url: `${baseUrl}/terms`,
     siteName: 'GudTree',
     type: 'website',
+    images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: 'GudTree Terms of Service' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service | GudTree',
+    description:
+      'Terms of Service for GudTree nutrition dispatches, clean snacking guides, and digital properties.',
+    images: [`${baseUrl}/icon.png`],
   },
 };
 

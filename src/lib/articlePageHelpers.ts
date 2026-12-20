@@ -8,6 +8,43 @@ import { getSiteBaseUrl } from '@/lib/siteUrl';
 
 export { getSiteBaseUrl };
 
+function stripHtmlToPlainText(raw: string): string {
+  return raw
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateAtWordBoundary(text: string, maxLen = 158): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const clean = lastSpace > 110 ? sliced.slice(0, lastSpace) : sliced;
+  return `${clean.replace(/[.,;:\s]+$/, '')}…`;
+}
+
+export function resolveArticleMetaDescription(article: Article): string {
+  const fromMeta = stripHtmlToPlainText(article.metaDescription || '');
+  if (fromMeta) return truncateAtWordBoundary(fromMeta, 160);
+
+  const fromExcerpt = stripHtmlToPlainText(article.excerpt || '');
+  if (fromExcerpt) return truncateAtWordBoundary(fromExcerpt, 160);
+
+  const firstParagraphMatch = (article.content || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  const fromFirstPara = stripHtmlToPlainText(
+    firstParagraphMatch?.[1] || article.paragraphs?.[0] || article.content || ''
+  );
+  if (fromFirstPara) return truncateAtWordBoundary(fromFirstPara, 158);
+
+  return `${article.title} — Independent clean nutrition guide and food label audit on GudTree.`;
+}
+
 function normalizeKeywords(raw: unknown): string[] {
   if (Array.isArray(raw)) {
     return raw.filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
@@ -44,8 +81,11 @@ export function buildArticleMetadata(article: Article | undefined): Metadata {
           siteConfig.name,
         ].filter(Boolean) as string[]);
 
-  const resolvedMetaTitle = article.metaTitle || `${article.title} | ${siteConfig.name}`;
-  const resolvedMetaDesc = article.metaDescription || article.excerpt;
+  const rawTitle = (article.metaTitle || '').trim();
+  const resolvedMetaTitle = rawTitle
+    ? rawTitle
+    : `${article.title} | ${siteConfig.name}`;
+  const resolvedMetaDesc = resolveArticleMetaDescription(article);
 
   const isoPublished = (() => {
     try {
@@ -173,7 +213,7 @@ export function buildArticleJsonLd(article: Article, articleUrl: string) {
 
   const authorName = article.author?.trim() || 'GudTree Nutrition Desk';
   const isTeamAuthor = /team|desk|lab|editorial/i.test(authorName) && !authorName.includes('&') && !authorName.startsWith('Dr.');
-  const reviewerName = article.reviewedBy?.trim() || 'Dr. Radhika Sen, MBBS, DNB';
+  const reviewerName = article.reviewedBy?.trim() || '';
   const reviewerRole = article.reviewedByRole?.trim() || 'Clinical Nutrition & Metabolic Health Reviewer';
 
   const citationUrls = Array.isArray(article.sources)
@@ -193,7 +233,7 @@ export function buildArticleJsonLd(article: Article, articleUrl: string) {
           url: baseUrl,
         },
         headline: article.metaTitle || article.title,
-        description: article.metaDescription || article.excerpt,
+        description: resolveArticleMetaDescription(article),
         image: [
           article.image?.startsWith('http')
             ? article.image
@@ -219,12 +259,16 @@ export function buildArticleJsonLd(article: Article, articleUrl: string) {
             url: `${baseUrl}/editorial-policy`,
           },
         ],
-        reviewedBy: {
-          '@type': 'Person',
-          name: reviewerName,
-          jobTitle: reviewerRole,
-          url: `${baseUrl}/editorial-policy`,
-        },
+        ...(reviewerName
+          ? {
+              reviewedBy: {
+                '@type': 'Person',
+                name: reviewerName,
+                jobTitle: reviewerRole,
+                url: `${baseUrl}/editorial-policy`,
+              },
+            }
+          : {}),
         publisher: {
           '@type': 'Organization',
           '@id': `${baseUrl}/#organization`,
@@ -268,12 +312,20 @@ export function buildArticleJsonLd(article: Article, articleUrl: string) {
           }
         }
 
-        if (faqItems.length >= 2) {
+        const seenQuestions = new Set<string>();
+        const dedupedFaqs = faqItems.filter((faq) => {
+          const key = faq.q.toLowerCase().replace(/\s+/g, ' ').trim();
+          if (!key || seenQuestions.has(key)) return false;
+          seenQuestions.add(key);
+          return true;
+        });
+
+        if (dedupedFaqs.length >= 2) {
           return [
             {
               '@type': 'FAQPage',
               '@id': `${articleUrl}#faq`,
-              mainEntity: faqItems.slice(0, 6).map((faq) => ({
+              mainEntity: dedupedFaqs.slice(0, 6).map((faq) => ({
                 '@type': 'Question',
                 name: faq.q,
                 acceptedAnswer: {

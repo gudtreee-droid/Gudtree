@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
   const canonicalUrl = `${baseUrl}/category`;
 
   return {
-    title: `All Clean Snacking & Nutrition Topics | ${siteConfig.name}`,
+    title: { absolute: `All Clean Snacking & Nutrition Topics | ${siteConfig.name}` },
     description:
       'Browse all GudTree healthy snacking, nutrition, patient wellness, and clean eating categories.',
     alternates: { canonical: canonicalUrl },
@@ -23,6 +23,13 @@ export function generateMetadata(): Metadata {
       url: canonicalUrl,
       siteName: siteConfig.name,
       type: 'website',
+      images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: 'GudTree Topics' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `All Clean Snacking & Nutrition Topics | ${siteConfig.name}`,
+      description: 'Complete directory of GudTree clean eating & snacking guides.',
+      images: [`${baseUrl}/icon.png`],
     },
   };
 }

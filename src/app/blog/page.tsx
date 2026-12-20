@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Metadata } from 'next';
 import { getArticleSummaries, getCategories, getSiteConfig } from '@/data/db';
 import { stripArticleForCard } from '@/lib/articleSummary';
@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
     'Honest food label audits, zero-palm-oil snack reviews, diabetic-friendly munching guides, and desi pantry swaps on GudTree.';
 
   return {
-    title: defaultTitle,
+    title: { absolute: defaultTitle },
     description: defaultDescription,
     alternates: { canonical: archiveUrl },
     openGraph: {
@@ -23,11 +23,13 @@ export function generateMetadata(): Metadata {
       url: archiveUrl,
       siteName: siteConfig.name,
       type: 'website',
+      images: [{ url: `${baseUrl}/icon.png`, width: 1200, height: 630, alt: defaultTitle }],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: defaultTitle,
       description: defaultDescription,
+      images: [`${baseUrl}/icon.png`],
     },
   };
 }
@@ -74,23 +76,10 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense
-        fallback={
-          <div className="gt-container py-16 text-center">
-            <div className="sc-display-sm text-[20px] text-[#102A56]">
-              Loading {siteConfig.name} Clean Nutrition Library...
-            </div>
-            <p className="text-[14px] text-[#666666] mt-2">
-              Fetching healthy snacking &amp; food audit guides...
-            </p>
-          </div>
-        }
-      >
-        <GudTreeArchiveClient
-          initialArticles={getArticleSummaries().map(stripArticleForCard)}
-          initialCategories={getCategories()}
-        />
-      </Suspense>
+      <GudTreeArchiveClient
+        initialArticles={getArticleSummaries().map(stripArticleForCard)}
+        initialCategories={getCategories()}
+      />
     </>
   );
 }

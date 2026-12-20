@@ -112,11 +112,15 @@ export function MarqueeRibbon({
     >
       <div className="animate-gt-marquee flex items-center gap-8 whitespace-nowrap">
         {repeated.map((text, idx) => (
-          <div key={idx} className="inline-flex items-center gap-8">
+          <div
+            key={idx}
+            aria-hidden={idx >= items.length ? true : undefined}
+            className="inline-flex items-center gap-8"
+          >
             <span className="sc-display-sm text-[#FFF9EC]">
               {text}
             </span>
-            <span className="w-2 h-2 rounded-full bg-[#E5F36D]" />
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#E5F36D]" />
           </div>
         ))}
       </div>
