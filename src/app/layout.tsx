@@ -112,7 +112,12 @@ export const metadata: Metadata = {
   verification: {
     google:
       process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-      't9na2oTjNEA-Mnwuiyo_dsyflp-do8ND3iAhF4KAMVY',
+      'XbdogzVlqPujsbAEZX1QSarWva7vIEic91ks8pvqLok',
+    other: {
+      'msvalidate.01':
+        process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
+        '05EC8B509B0D975AE359C78A006A2A8F',
+    },
   },
   robots: {
     index: true,
