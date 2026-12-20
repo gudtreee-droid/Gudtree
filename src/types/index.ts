@@ -39,6 +39,9 @@ export interface Article {
   focusKeyword?: string;
   metaTitle?: string;
   metaDescription?: string;
+  socialTitle?: string;
+  socialDescription?: string;
+  schemaType?: string;
   keywords?: string;
   targetedKeywords?: string;
   primaryKeyword?: string;

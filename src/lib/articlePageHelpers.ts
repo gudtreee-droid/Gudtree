@@ -86,6 +86,8 @@ export function buildArticleMetadata(article: Article | undefined): Metadata {
     ? rawTitle
     : `${article.title} | ${siteConfig.name}`;
   const resolvedMetaDesc = resolveArticleMetaDescription(article);
+  const resolvedSocialTitle = (article.socialTitle || '').trim() || resolvedMetaTitle;
+  const resolvedSocialDesc = (article.socialDescription || '').trim() || resolvedMetaDesc;
 
   const isoPublished = (() => {
     try {
@@ -148,8 +150,8 @@ export function buildArticleMetadata(article: Article | undefined): Metadata {
           },
         },
     openGraph: {
-      title: resolvedMetaTitle,
-      description: resolvedMetaDesc,
+      title: resolvedSocialTitle,
+      description: resolvedSocialDesc,
       url: articleUrl,
       siteName: siteConfig.name,
       type: 'article',
@@ -169,8 +171,8 @@ export function buildArticleMetadata(article: Article | undefined): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: resolvedMetaTitle,
-      description: resolvedMetaDesc,
+      title: resolvedSocialTitle,
+      description: resolvedSocialDesc,
       images: [absoluteImageUrl],
       creator: siteConfig.socialLinks?.twitter || '@gudtree',
     },

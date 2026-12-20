@@ -557,8 +557,8 @@
           <label class="block font-bold text-gray-300 mb-1">Password</label>
           <div class="relative">
             <input type="password" name="apex_gateway_pass_field" id="login-password" value=""
-              autocomplete="current-password" data-lpignore="true" data-form-type="other" placeholder="Enter administrator password"
-              required
+              autocomplete="current-password" data-lpignore="true" data-form-type="other"
+              placeholder="Enter administrator password" required
               class="w-full bg-[#111827] border border-gray-700 text-white rounded-lg p-2.5 focus:border-[#f7413e] outline-none pl-9 pr-9 font-mono text-xs">
             <i class="fas fa-lock absolute left-3 top-3.5 text-gray-500"></i>
             <button type="button" onclick="togglePasswordVisibility('login-password')"
@@ -874,7 +874,9 @@
 
             <!-- Main Title Input -->
             <div>
-              <input type="text" id="post-title" placeholder="Add title (e.g. 5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar)" value="" oninput="handleTitleChange()"
+              <input type="text" id="post-title"
+                placeholder="Add title (e.g. 5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar)" value=""
+                oninput="handleTitleChange()"
                 class="w-full bg-white border border-[#c3c4c7] focus:border-[#f7413e] focus:ring-1 focus:ring-[#f7413e] px-3.5 py-2 text-lg font-semibold text-[#1d2327] rounded shadow-inner outline-none transition-all">
             </div>
 
@@ -913,6 +915,14 @@
                   class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 px-2 py-0.5 rounded text-xs font-semibold cursor-pointer transition-colors shadow-2xs">Reset
                   to Title</button>
               </span>
+            </div>
+
+            <!-- Post Excerpt Input -->
+            <div class="bg-white border border-[#c3c4c7] rounded p-2.5 shadow-2xs">
+              <label for="post-excerpt" class="block text-xs font-bold text-[#1d2327] mb-1">Excerpt (Summary shown in
+                cards &amp; SEO fallback)</label>
+              <textarea id="post-excerpt" rows="2" placeholder="Write a clean 1–2 sentence summary..."
+                class="w-full bg-white border border-[#dcdcde] focus:border-[#f7413e] focus:ring-1 focus:ring-[#f7413e] px-2.5 py-1.5 text-xs text-[#1d2327] rounded outline-none"></textarea>
             </div>
 
             <!-- CLASSIC WYSIWYG EDITOR CONTAINER -->
@@ -1390,7 +1400,8 @@
                       </h4>
                       <p id="serp-preview-desc" class="text-[14px] text-[#4d5156] leading-[1.58] mt-1 font-sans">
                         <span class="text-[#70757a] font-medium" id="serp-preview-date">Today &mdash; </span><span
-                          id="serp-preview-desc-text">Zero palm oil, zero hidden sugars, and honest food label audits. Discover clean snack swaps for 4 PM chai, school tiffins, and late-night hunger.</span>
+                          id="serp-preview-desc-text">Zero palm oil, zero hidden sugars, and honest food label audits.
+                          Discover clean snack swaps for 4 PM chai, school tiffins, and late-night hunger.</span>
                       </p>
                     </div>
                   </div>
@@ -2362,7 +2373,8 @@
                   <i class="fas fa-rocket text-[#f7413e]"></i>
                   <span>Get Started</span>
                 </h3>
-                <p class="text-gray-500 text-[11px]">Draft, edit, and publish your latest clean snack swap, packet label audit, or healthy nutrition guide.</p>
+                <p class="text-gray-500 text-[11px]">Draft, edit, and publish your latest clean snack swap, packet label
+                  audit, or healthy nutrition guide.</p>
                 <div class="pt-1">
                   <button onclick="initNewPost(); switchView('post-new');"
                     class="bg-[#2271b1] hover:bg-[#135e96] text-white px-3.5 py-1.5 rounded text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors">
@@ -2752,8 +2764,10 @@
               <select id="seo-audit-target-select" onchange="handleAuditTargetChange(this.value)"
                 class="bg-white border border-[#c3c4c7] rounded px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#f7413e] focus:ring-1 focus:ring-[#f7413e] font-medium flex-1 max-w-md cursor-pointer">
                 <option value="site">🌐 GudTree Global Site (Site-Wide SEO Audit)</option>
-                <option value="current_post" selected>📄 Current Editor Post: 5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar</option>
-                <option value="post_2">📄 Post: Digestive Biscuits Reality Check: Decoding Palm Oil &amp; Hidden Sugars</option>
+                <option value="current_post" selected>📄 Current Editor Post: 5 Clean 4 PM Chai Snacks That Won't Spike
+                  Your Blood Sugar</option>
+                <option value="post_2">📄 Post: Digestive Biscuits Reality Check: Decoding Palm Oil &amp; Hidden Sugars
+                </option>
                 <option value="post_3">📄 Post: 100% Palm-Oil-Free School Tiffin Ideas Kids Actually Finish</option>
                 <option value="post_4">📄 Post: ₹15 Desi Sattu Protein Drink vs Expensive Whey Powder</option>
                 <option value="page_1">📑 Page: About GudTree Clean Guides</option>
@@ -3095,8 +3109,7 @@
             <div class="p-3 bg-blue-50/60 border border-blue-200 rounded flex items-center justify-between">
               <div class="flex items-center space-x-2">
                 <i class="fas fa-link text-[#2271b1]"></i>
-                <span
-                  class="font-mono text-xs text-blue-900 font-semibold">https://www.gudtree.in/sitemap.xml</span>
+                <span class="font-mono text-xs text-blue-900 font-semibold">https://www.gudtree.in/sitemap.xml</span>
               </div>
               <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">200 OK
                 &bull; Indexed</span>
@@ -3688,7 +3701,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           <div>
             <div class="flex items-center space-x-2">
               <h1 class="text-2xl font-normal text-[#1d2327]">Google Web Stories</h1>
-              <span class="bg-[#f7413e] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">GudTree Clean Visuals</span>
+              <span class="bg-[#f7413e] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">GudTree Clean
+                Visuals</span>
             </div>
             <p class="text-xs text-gray-500 mt-0.5">Manage tap-through AMP Web Stories for Google Discover and mobile
               portal readers.</p>
@@ -3968,8 +3982,7 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
                 </h3>
                 <div>
                   <label class="block font-bold text-gray-700 text-xs mb-1">Site Title</label>
-                  <input type="text" id="setting-site-title" value="GudTree"
-                    oninput="updateAllLogoPreviews()"
+                  <input type="text" id="setting-site-title" value="GudTree" oninput="updateAllLogoPreviews()"
                     class="w-full border border-gray-300 rounded p-2 text-xs font-semibold focus:border-blue-500 outline-none">
                   <span class="text-[11px] text-gray-400">Displayed in browser titles, headers, and SERP
                     listings.</span>
@@ -4189,7 +4202,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
                   <div id="tab-mockup-favicon"
                     class="w-3.5 h-3.5 rounded bg-[#f7413e] text-white flex items-center justify-center text-[8px] font-bold shrink-0">
                     A</div>
-                  <span id="tab-mockup-title" class="text-xs text-gray-800 truncate font-sans">Add Post ‹ GudTree — Editorial Suite</span>
+                  <span id="tab-mockup-title" class="text-xs text-gray-800 truncate font-sans">Add Post ‹ GudTree —
+                    Editorial Suite</span>
                   <span class="text-gray-400 text-xs ml-auto">&times;</span>
                 </div>
               </div>
@@ -4591,7 +4605,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
               <input type="hidden" id="modal-section-id" value="">
 
               <div>
-                <label class="block font-bold text-gray-700 mb-1">Section Title (e.g. 4 PM CHAI CRUNCH, KIDS TIFFIN, PACKET TRUTH &amp;
+                <label class="block font-bold text-gray-700 mb-1">Section Title (e.g. 4 PM CHAI CRUNCH, KIDS TIFFIN,
+                  PACKET TRUTH &amp;
                   AI)</label>
                 <input type="text" id="modal-section-name" placeholder="e.g. BREAKING HEADLINES, GLOBAL COMMERCE"
                   class="w-full border border-gray-300 rounded p-2 text-xs font-semibold focus:border-[#f7413e] outline-none">
@@ -4602,7 +4617,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block font-bold text-gray-700 mb-1">Mapped Category</label>
-                  <select id="modal-section-category" class="w-full border border-gray-300 rounded p-2 text-xs bg-white focus:border-[#f7413e] outline-none">
+                  <select id="modal-section-category"
+                    class="w-full border border-gray-300 rounded p-2 text-xs bg-white focus:border-[#f7413e] outline-none">
                     <option value="all">All Categories</option>
                     <option value="Desk Munches">Desk Munches (Clean Snacks)</option>
                     <option value="Kids Tiffin">Kids Tiffin</option>
@@ -4791,7 +4807,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
               <!-- Google Description -->
               <p id="modal-serp-desc" class="text-[14px] text-[#4d5156] leading-[1.58] mt-1 font-sans">
                 <span class="text-[#70757a] font-medium" id="modal-serp-date">Today &mdash; </span><span
-                  id="modal-serp-desc-text">Zero palm oil, zero hidden sugars, and honest food label audits. Discover clean snack swaps for 4 PM chai, school tiffins, and late-night hunger.</span>
+                  id="modal-serp-desc-text">Zero palm oil, zero hidden sugars, and honest food label audits. Discover
+                  clean snack swaps for 4 PM chai, school tiffins, and late-night hunger.</span>
               </p>
             </div>
           </div>
@@ -4939,8 +4956,10 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
             </div>
             <div class="p-3 bg-[#f0f2f5] border-t border-gray-200">
               <span class="text-[10px] uppercase font-bold text-gray-500 tracking-wider">gudtree.in</span>
-              <h5 id="social-fb-title" class="font-bold text-sm text-gray-900 line-clamp-1 mt-0.5">5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar</h5>
-              <p id="social-fb-desc" class="text-xs text-gray-600 line-clamp-2 mt-0.5">Zero palm oil, zero hidden sugars, and honest food label audits. Discover clean snack swaps on GudTree.</p>
+              <h5 id="social-fb-title" class="font-bold text-sm text-gray-900 line-clamp-1 mt-0.5">5 Clean 4 PM Chai
+                Snacks That Won't Spike Your Blood Sugar</h5>
+              <p id="social-fb-desc" class="text-xs text-gray-600 line-clamp-2 mt-0.5">Zero palm oil, zero hidden
+                sugars, and honest food label audits. Discover clean snack swaps on GudTree.</p>
             </div>
           </div>
 
@@ -4953,8 +4972,10 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
             </div>
             <div class="p-3 bg-white border-t border-gray-100">
               <span class="text-[11px] text-gray-500 font-medium">gudtree.in</span>
-              <h5 id="social-tw-title" class="font-bold text-sm text-gray-900 line-clamp-1 mt-0.5">5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar</h5>
-              <p id="social-tw-desc" class="text-xs text-gray-600 line-clamp-2 mt-0.5">Zero palm oil, zero hidden sugars, and honest food label audits. Discover clean snack swaps on GudTree.</p>
+              <h5 id="social-tw-title" class="font-bold text-sm text-gray-900 line-clamp-1 mt-0.5">5 Clean 4 PM Chai
+                Snacks That Won't Spike Your Blood Sugar</h5>
+              <p id="social-tw-desc" class="text-xs text-gray-600 line-clamp-2 mt-0.5">Zero palm oil, zero hidden
+                sugars, and honest food label audits. Discover clean snack swaps on GudTree.</p>
             </div>
           </div>
 
@@ -5364,7 +5385,9 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       <div class="flex-1 p-8 overflow-y-auto bg-white">
         <div class="max-w-2xl mx-auto space-y-6">
           <div class="space-y-2">
-            <span id="reader-cat-badge" class="text-xs font-mono uppercase tracking-widest text-[#15803D] font-bold">Clean Swaps &bull; Featured</span>
+            <span id="reader-cat-badge"
+              class="text-xs font-mono uppercase tracking-widest text-[#15803D] font-bold">Clean Swaps &bull;
+              Featured</span>
             <h1 id="reader-title" class="font-serif text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
               5 Clean 4 PM Chai Snacks That Won't Spike Your Blood Sugar
             </h1>
@@ -5482,7 +5505,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           The Truth About Palm Oil in Biscuits
         </h2>
         <p id="story-slide-subtext" class="text-xs text-gray-200 leading-relaxed drop-shadow-xs font-sans">
-          Most 'digestive' biscuits in India contain up to 24% cheap palm oil and hidden sugars. Here is what to eat instead.
+          Most 'digestive' biscuits in India contain up to 24% cheap palm oil and hidden sugars. Here is what to eat
+          instead.
         </p>
 
         <!-- Swipe Up / Read More CTA -->
@@ -5630,7 +5654,8 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           </div>
           <div>
             <label class="block font-bold text-gray-700 mb-1">Category</label>
-            <select id="new-story-cat" class="w-full border border-gray-300 rounded p-2 text-xs bg-white font-semibold focus:border-blue-500 outline-none">
+            <select id="new-story-cat"
+              class="w-full border border-gray-300 rounded p-2 text-xs bg-white font-semibold focus:border-blue-500 outline-none">
               <option value="Desk Munches">Desk Munches</option>
               <option value="Kids Tiffin">Kids Tiffin</option>
               <option value="Gym & Protein">Gym &amp; Protein</option>
@@ -5750,13 +5775,11 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
               class="bg-white border border-gray-200 hover:border-blue-400 px-2 py-0.5 rounded text-[11px] text-gray-700 hover:text-[#2271b1]">/about</button>
             <button type="button" onclick="setQuickInternalLink('/market-analysis', 'Macro Market Analysis')"
               class="bg-white border border-gray-200 hover:border-blue-400 px-2 py-0.5 rounded text-[11px] text-gray-700 hover:text-[#2271b1]">/market-analysis</button>
-            <button type="button"
-              onclick="setQuickInternalLink('/intelligence-index', 'GudTree Intelligence Index')"
+            <button type="button" onclick="setQuickInternalLink('/intelligence-index', 'GudTree Intelligence Index')"
               class="bg-white border border-gray-200 hover:border-blue-400 px-2 py-0.5 rounded text-[11px] text-gray-700 hover:text-[#2271b1]">/intelligence-index</button>
             <button type="button" onclick="setQuickInternalLink('/contact', 'Contact Bureaus')"
               class="bg-white border border-gray-200 hover:border-blue-400 px-2 py-0.5 rounded text-[11px] text-gray-700 hover:text-[#2271b1]">/contact</button>
-            <button type="button"
-              onclick="setQuickInternalLink('https://www.gudtree.in', 'GudTree Global')"
+            <button type="button" onclick="setQuickInternalLink('https://www.gudtree.in', 'GudTree Global')"
               class="bg-white border border-gray-200 hover:border-blue-400 px-2 py-0.5 rounded text-[11px] text-gray-700 hover:text-[#2271b1]">gudtree.in</button>
           </div>
         </div>
@@ -6142,278 +6165,278 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
 
     // GudTree CATEGORIES AND DEFAULTS
     const defaultEmCategories = [
-  {
-    "name": "Kids Tiffin",
-    "slug": "kids-tiffin",
-    "description": "Quick school lunchboxes, crisp evening bites, and 100% palm-oil-free treats kids love.",
-    "layout": "kids-tiffin-layout",
-    "order": 1,
-    "isVisible": true,
-    "subcategories": [
       {
-        "name": "School Lunch",
-        "slug": "school-lunch",
-        "description": "Quick 10-minute maida-free lunchbox ideas that stay fresh until noon."
+        "name": "Kids Tiffin",
+        "slug": "kids-tiffin",
+        "description": "Quick school lunchboxes, crisp evening bites, and 100% palm-oil-free treats kids love.",
+        "layout": "kids-tiffin-layout",
+        "order": 1,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "School Lunch",
+            "slug": "school-lunch",
+            "description": "Quick 10-minute maida-free lunchbox ideas that stay fresh until noon."
+          },
+          {
+            "name": "Evening Bites",
+            "slug": "shaam-ke-snacks",
+            "description": "Wholesome and crunchy post-school hunger busters."
+          },
+          {
+            "name": "Weekend Treats",
+            "slug": "weekend-treats",
+            "description": "Homemade healthy swaps for pizza and burgers."
+          },
+          {
+            "name": "Milk & Sips",
+            "slug": "doodh-drinks",
+            "description": "Nut mixes, sattu shakes, and real fruit coolers instead of chemical malt drinks."
+          }
+        ]
       },
       {
-        "name": "Evening Bites",
-        "slug": "shaam-ke-snacks",
-        "description": "Wholesome and crunchy post-school hunger busters."
+        "name": "Desk Munches",
+        "slug": "clean-snacks",
+        "description": "Keyboard-clean crunch, late-night study fuel, and 4 PM slump busters with zero mess.",
+        "layout": "clean-snacks-layout",
+        "order": 2,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Late-Night Study",
+            "slug": "raat-ki-padhai",
+            "description": "Brain-fueling, light snacks for 1 AM study and coding sessions."
+          },
+          {
+            "name": "4 PM Chai Crunch",
+            "slug": "office-4pm-chai",
+            "description": "Clean chai companions to replace oily samosas and bakery biscuits."
+          },
+          {
+            "name": "Hostel & Library",
+            "slug": "hostel-library",
+            "description": "Budget-friendly, shelf-stable snacks requiring no stove or fridge."
+          },
+          {
+            "name": "Keyboard-Safe Bites",
+            "slug": "laptop-safe-crunch",
+            "description": "Crispy snacks that leave zero oil or turmeric stains on your keyboard."
+          }
+        ]
       },
       {
-        "name": "Weekend Treats",
-        "slug": "weekend-treats",
-        "description": "Homemade healthy swaps for pizza and burgers."
+        "name": "Gym & Protein",
+        "slug": "weight-protein",
+        "description": "Real budget protein under ₹50 a day without expensive whey supplements.",
+        "layout": "weight-protein-layout",
+        "order": 3,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Budget Protein",
+            "slug": "daily-sasta-protein",
+            "description": "Roasted chana, moong, and sattu power hacks for everyday nutrition."
+          },
+          {
+            "name": "Workout Fuel",
+            "slug": "pre-post-workout",
+            "description": "Natural pre-workout energy and clean post-workout muscle recovery."
+          },
+          {
+            "name": "Fat Loss Snacks",
+            "slug": "fat-loss-snacks",
+            "description": "High-satiety, crunchy bites under 150 calories."
+          },
+          {
+            "name": "Strength & Stamina",
+            "slug": "muscle-strength",
+            "description": "Wholesome traditional foods that build stamina without gut distress."
+          }
+        ]
       },
       {
-        "name": "Milk & Sips",
-        "slug": "doodh-drinks",
-        "description": "Nut mixes, sattu shakes, and real fruit coolers instead of chemical malt drinks."
+        "name": "Sips & Hangover",
+        "slug": "heart-liver-care",
+        "description": "Everyday gut-cooling tonics and fast morning hangover remedies.",
+        "layout": "heart-liver-care-layout",
+        "order": 4,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Hangover Reset",
+            "slug": "hangover-party-reset",
+            "description": "Natural remedies to calm headaches, nausea, and dehydration in 30 minutes."
+          },
+          {
+            "name": "Everyday Coolers",
+            "slug": "roz-ke-desi-sips",
+            "description": "Jeera buttermilk, chilled sattu sharbat, and natural probiotics."
+          },
+          {
+            "name": "Chai & Coffee Swaps",
+            "slug": "chai-coffee-swaps",
+            "description": "Smooth alternatives that prevent acidity and gastric burning."
+          },
+          {
+            "name": "Hydration & Electrolytes",
+            "slug": "energy-hydration",
+            "description": "Coconut water and pink salt hydration without artificial sports drinks."
+          }
+        ]
+      },
+      {
+        "name": "Women Care",
+        "slug": "pcos-hormones",
+        "description": "Hormone-balancing snacks, seed cycling, and clean food remedies for PCOS and period cramps.",
+        "layout": "pcos-hormones-layout",
+        "order": 5,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "PCOS & Hormones",
+            "slug": "pcos-pcod",
+            "description": "Seed cycling and low-insulin snacks to balance hormones naturally."
+          },
+          {
+            "name": "Periods & Cramps",
+            "slug": "periods-pms",
+            "description": "Soothing remedies for abdominal cramps and pre-period sugar cravings."
+          },
+          {
+            "name": "Pregnancy & Moms",
+            "slug": "pregnancy-new-moms",
+            "description": "Gentle morning sickness remedies and nutrient-rich pregnancy snacks."
+          },
+          {
+            "name": "Clear Skin & Glow",
+            "slug": "skin-pimples-glow",
+            "description": "Clean nutrition habits that calm hormonal acne and boost skin health."
+          }
+        ]
+      },
+      {
+        "name": "Gut & Bloat",
+        "slug": "gut-health",
+        "description": "Gentle digestive remedies to banish acidity, bloating, and post-meal heavy stomach.",
+        "layout": "gut-health-layout",
+        "order": 6,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Bloat & Acidity",
+            "slug": "gas-bloating",
+            "description": "Fast relief from desk-bound belly bloat and tight waistbands."
+          },
+          {
+            "name": "Acidity & Heartburn",
+            "slug": "acidity-jalan",
+            "description": "Kitchen spices and seeds that extinguish post-coffee chest burn."
+          },
+          {
+            "name": "Fermented & Probiotic",
+            "slug": "dahi-fermented",
+            "description": "Beet kanji, homemade curd, and traditional gut-strengthening ferments."
+          },
+          {
+            "name": "High Fiber & Digestion",
+            "slug": "kabz-fiber",
+            "description": "Unpolished native grains for effortless morning digestion."
+          }
+        ]
+      },
+      {
+        "name": "Packet Truth",
+        "slug": "label-audits",
+        "description": "Honest label audits of chips, biscuits, and namkeen sold on quick-commerce apps.",
+        "layout": "label-audits-layout",
+        "order": 7,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Chips & Namkeen",
+            "slug": "chips-namkeen",
+            "description": "Exposing hidden palm oil, maltodextrin, and synthetic seasonings."
+          },
+          {
+            "name": "Biscuits & Bakery",
+            "slug": "biscuit-bakery",
+            "description": "Checking whole wheat claims vs actual maida and sugar content."
+          },
+          {
+            "name": "Protein Bars & Butters",
+            "slug": "protein-bars-peanut-butter",
+            "description": "Investigating maltitol syrups and hydrogenated vegetable oils."
+          },
+          {
+            "name": "Quick Commerce Audits",
+            "slug": "blinkit-zepto-packs",
+            "description": "Ranking the 5 cleanest and safest snacks on Blinkit and Zepto."
+          }
+        ]
+      },
+      {
+        "name": "Low-Sugar Crunch",
+        "slug": "diabetes-low-gi",
+        "description": "Low-GI snacks and zero-spike evening bites designed for blood sugar balance.",
+        "layout": "diabetes-low-gi-layout",
+        "order": 8,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Low-GI Crunch",
+            "slug": "low-gi-crunch",
+            "description": "Roasted makhana and chana that keep blood sugar rock steady."
+          },
+          {
+            "name": "Sugar-Free Namkeen",
+            "slug": "sugar-free-namkeen",
+            "description": "Crisp roasted seed mixes and fenugreek khakhra with no maida."
+          },
+          {
+            "name": "Glucose Control Hacks",
+            "slug": "sugar-spike-hacks",
+            "description": "Smart meal sequencing and pre-meal almonds to stop glucose spikes."
+          },
+          {
+            "name": "Clean Sweet Treats",
+            "slug": "bina-chini-sweets",
+            "description": "Naturally sweet dates, sesame, and coconut bites without white sugar."
+          }
+        ]
+      },
+      {
+        "name": "Fasting Munch",
+        "slug": "desi-pantry",
+        "description": "Clean energy snacks and guilt-free festive treats without palm oil or refined sugar.",
+        "layout": "desi-pantry-layout",
+        "order": 9,
+        "isVisible": true,
+        "subcategories": [
+          {
+            "name": "Fasting (Vrat) Bites",
+            "slug": "upwas-vrat-food",
+            "description": "Roasted foxnuts and barnyard millet treats to replace oily sabudana vada."
+          },
+          {
+            "name": "Festive Sweets",
+            "slug": "tyohar-ki-mithai",
+            "description": "Natural homemade laddoos made with pure jaggery and zero refined sugar."
+          },
+          {
+            "name": "Native Millets",
+            "slug": "mota-anaaj-millets",
+            "description": "Crispy homemade snacks crafted from ragi, jowar, and bajra."
+          },
+          {
+            "name": "Jaggery & Sesame",
+            "slug": "gud-til-snacks",
+            "description": "Traditional iron-rich sesame chikki and authentic palm jaggery snacks."
+          }
+        ]
       }
     ]
-  },
-  {
-    "name": "Desk Munches",
-    "slug": "clean-snacks",
-    "description": "Keyboard-clean crunch, late-night study fuel, and 4 PM slump busters with zero mess.",
-    "layout": "clean-snacks-layout",
-    "order": 2,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Late-Night Study",
-        "slug": "raat-ki-padhai",
-        "description": "Brain-fueling, light snacks for 1 AM study and coding sessions."
-      },
-      {
-        "name": "4 PM Chai Crunch",
-        "slug": "office-4pm-chai",
-        "description": "Clean chai companions to replace oily samosas and bakery biscuits."
-      },
-      {
-        "name": "Hostel & Library",
-        "slug": "hostel-library",
-        "description": "Budget-friendly, shelf-stable snacks requiring no stove or fridge."
-      },
-      {
-        "name": "Keyboard-Safe Bites",
-        "slug": "laptop-safe-crunch",
-        "description": "Crispy snacks that leave zero oil or turmeric stains on your keyboard."
-      }
-    ]
-  },
-  {
-    "name": "Gym & Protein",
-    "slug": "weight-protein",
-    "description": "Real budget protein under ₹50 a day without expensive whey supplements.",
-    "layout": "weight-protein-layout",
-    "order": 3,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Budget Protein",
-        "slug": "daily-sasta-protein",
-        "description": "Roasted chana, moong, and sattu power hacks for everyday nutrition."
-      },
-      {
-        "name": "Workout Fuel",
-        "slug": "pre-post-workout",
-        "description": "Natural pre-workout energy and clean post-workout muscle recovery."
-      },
-      {
-        "name": "Fat Loss Snacks",
-        "slug": "fat-loss-snacks",
-        "description": "High-satiety, crunchy bites under 150 calories."
-      },
-      {
-        "name": "Strength & Stamina",
-        "slug": "muscle-strength",
-        "description": "Wholesome traditional foods that build stamina without gut distress."
-      }
-    ]
-  },
-  {
-    "name": "Sips & Hangover",
-    "slug": "heart-liver-care",
-    "description": "Everyday gut-cooling tonics and fast morning hangover remedies.",
-    "layout": "heart-liver-care-layout",
-    "order": 4,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Hangover Reset",
-        "slug": "hangover-party-reset",
-        "description": "Natural remedies to calm headaches, nausea, and dehydration in 30 minutes."
-      },
-      {
-        "name": "Everyday Coolers",
-        "slug": "roz-ke-desi-sips",
-        "description": "Jeera buttermilk, chilled sattu sharbat, and natural probiotics."
-      },
-      {
-        "name": "Chai & Coffee Swaps",
-        "slug": "chai-coffee-swaps",
-        "description": "Smooth alternatives that prevent acidity and gastric burning."
-      },
-      {
-        "name": "Hydration & Electrolytes",
-        "slug": "energy-hydration",
-        "description": "Coconut water and pink salt hydration without artificial sports drinks."
-      }
-    ]
-  },
-  {
-    "name": "Women Care",
-    "slug": "pcos-hormones",
-    "description": "Hormone-balancing snacks, seed cycling, and clean food remedies for PCOS and period cramps.",
-    "layout": "pcos-hormones-layout",
-    "order": 5,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "PCOS & Hormones",
-        "slug": "pcos-pcod",
-        "description": "Seed cycling and low-insulin snacks to balance hormones naturally."
-      },
-      {
-        "name": "Periods & Cramps",
-        "slug": "periods-pms",
-        "description": "Soothing remedies for abdominal cramps and pre-period sugar cravings."
-      },
-      {
-        "name": "Pregnancy & Moms",
-        "slug": "pregnancy-new-moms",
-        "description": "Gentle morning sickness remedies and nutrient-rich pregnancy snacks."
-      },
-      {
-        "name": "Clear Skin & Glow",
-        "slug": "skin-pimples-glow",
-        "description": "Clean nutrition habits that calm hormonal acne and boost skin health."
-      }
-    ]
-  },
-  {
-    "name": "Gut & Bloat",
-    "slug": "gut-health",
-    "description": "Gentle digestive remedies to banish acidity, bloating, and post-meal heavy stomach.",
-    "layout": "gut-health-layout",
-    "order": 6,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Bloat & Acidity",
-        "slug": "gas-bloating",
-        "description": "Fast relief from desk-bound belly bloat and tight waistbands."
-      },
-      {
-        "name": "Acidity & Heartburn",
-        "slug": "acidity-jalan",
-        "description": "Kitchen spices and seeds that extinguish post-coffee chest burn."
-      },
-      {
-        "name": "Fermented & Probiotic",
-        "slug": "dahi-fermented",
-        "description": "Beet kanji, homemade curd, and traditional gut-strengthening ferments."
-      },
-      {
-        "name": "High Fiber & Digestion",
-        "slug": "kabz-fiber",
-        "description": "Unpolished native grains for effortless morning digestion."
-      }
-    ]
-  },
-  {
-    "name": "Packet Truth",
-    "slug": "label-audits",
-    "description": "Honest label audits of chips, biscuits, and namkeen sold on quick-commerce apps.",
-    "layout": "label-audits-layout",
-    "order": 7,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Chips & Namkeen",
-        "slug": "chips-namkeen",
-        "description": "Exposing hidden palm oil, maltodextrin, and synthetic seasonings."
-      },
-      {
-        "name": "Biscuits & Bakery",
-        "slug": "biscuit-bakery",
-        "description": "Checking whole wheat claims vs actual maida and sugar content."
-      },
-      {
-        "name": "Protein Bars & Butters",
-        "slug": "protein-bars-peanut-butter",
-        "description": "Investigating maltitol syrups and hydrogenated vegetable oils."
-      },
-      {
-        "name": "Quick Commerce Audits",
-        "slug": "blinkit-zepto-packs",
-        "description": "Ranking the 5 cleanest and safest snacks on Blinkit and Zepto."
-      }
-    ]
-  },
-  {
-    "name": "Low-Sugar Crunch",
-    "slug": "diabetes-low-gi",
-    "description": "Low-GI snacks and zero-spike evening bites designed for blood sugar balance.",
-    "layout": "diabetes-low-gi-layout",
-    "order": 8,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Low-GI Crunch",
-        "slug": "low-gi-crunch",
-        "description": "Roasted makhana and chana that keep blood sugar rock steady."
-      },
-      {
-        "name": "Sugar-Free Namkeen",
-        "slug": "sugar-free-namkeen",
-        "description": "Crisp roasted seed mixes and fenugreek khakhra with no maida."
-      },
-      {
-        "name": "Glucose Control Hacks",
-        "slug": "sugar-spike-hacks",
-        "description": "Smart meal sequencing and pre-meal almonds to stop glucose spikes."
-      },
-      {
-        "name": "Clean Sweet Treats",
-        "slug": "bina-chini-sweets",
-        "description": "Naturally sweet dates, sesame, and coconut bites without white sugar."
-      }
-    ]
-  },
-  {
-    "name": "Fasting Munch",
-    "slug": "desi-pantry",
-    "description": "Clean energy snacks and guilt-free festive treats without palm oil or refined sugar.",
-    "layout": "desi-pantry-layout",
-    "order": 9,
-    "isVisible": true,
-    "subcategories": [
-      {
-        "name": "Fasting (Vrat) Bites",
-        "slug": "upwas-vrat-food",
-        "description": "Roasted foxnuts and barnyard millet treats to replace oily sabudana vada."
-      },
-      {
-        "name": "Festive Sweets",
-        "slug": "tyohar-ki-mithai",
-        "description": "Natural homemade laddoos made with pure jaggery and zero refined sugar."
-      },
-      {
-        "name": "Native Millets",
-        "slug": "mota-anaaj-millets",
-        "description": "Crispy homemade snacks crafted from ragi, jowar, and bajra."
-      },
-      {
-        "name": "Jaggery & Sesame",
-        "slug": "gud-til-snacks",
-        "description": "Traditional iron-rich sesame chikki and authentic palm jaggery snacks."
-      }
-    ]
-  }
-]
-;
+      ;
     const defaultPosts = [];
     const defaultMedia = [
       {
@@ -6504,7 +6527,7 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
     let posts = JSON.parse(localStorage.getItem(STORAGE_KEY_POSTS)) || defaultPosts;
     let categories = JSON.parse(localStorage.getItem(STORAGE_KEY_CATS)) || defaultEmCategories;
     let tags = [];
-    let taxonomyTags = JSON.parse(localStorage.getItem(STORAGE_KEY_TAGS)) || ["Clean Swap","Zero Palm Oil","No Refined Sugar","Makhana","Roasted Chana","Millets","High Protein","Kids Tiffin","Label Audit","Low-GI","PCOS Diet","Desi Sattu","Gut Health"];
+    let taxonomyTags = JSON.parse(localStorage.getItem(STORAGE_KEY_TAGS)) || ["Clean Swap", "Zero Palm Oil", "No Refined Sugar", "Makhana", "Roasted Chana", "Millets", "High Protein", "Kids Tiffin", "Label Audit", "Low-GI", "PCOS Diet", "Desi Sattu", "Gut Health"];
     let mediaList = JSON.parse(localStorage.getItem(STORAGE_KEY_MEDIA)) || defaultMedia;
     if (!Array.isArray(mediaList) || mediaList.length === 0) mediaList = [...defaultMedia];
     let pages = JSON.parse(localStorage.getItem(STORAGE_KEY_PAGES)) || defaultPages;
@@ -9576,10 +9599,20 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       document.getElementById('post-editor-heading').innerText = 'Edit Post';
       document.getElementById('post-title').value = p.title;
       document.getElementById('editor-content').innerHTML = p.content;
+      const excerptEl = document.getElementById('post-excerpt');
+      if (excerptEl) excerptEl.value = p.excerpt || '';
       document.getElementById('focus-keyword').value = p.focusKeyword || '';
       const kwInput = document.getElementById('focus-keyword-input');
       if (kwInput) kwInput.value = '';
-      document.getElementById('snippet-title').value = p.title;
+      document.getElementById('snippet-title').value = p.metaTitle || p.title || '';
+      const snippetDescEl = document.getElementById('snippet-description');
+      if (snippetDescEl) snippetDescEl.value = p.metaDescription || p.excerpt || '';
+      const socialTitleEl = document.getElementById('social-custom-title');
+      if (socialTitleEl) socialTitleEl.value = p.socialTitle || '';
+      const socialDescEl = document.getElementById('social-custom-desc');
+      if (socialDescEl) socialDescEl.value = p.socialDescription || '';
+      const schemaSelectEl = document.getElementById('schema-type-select');
+      if (schemaSelectEl && p.schemaType) schemaSelectEl.value = p.schemaType;
 
       const snippetSlug = document.getElementById('snippet-permalink');
       if (snippetSlug) {
@@ -9617,27 +9650,6 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       if (subSelect && p.subCategory) {
         subSelect.value = p.subCategory;
       }
-      const tagInput = document.getElementById('placement-card-tag-input');
-      if (tagInput) {
-        tagInput.value = p.cardTag || p.subCategory || 'Companies';
-      }
-      const statusBadge = document.getElementById('placement-status-badge');
-      if (statusBadge) {
-        statusBadge.innerText = postStatus;
-        if (postStatus === 'PUBLISHED') {
-          statusBadge.className = 'bg-blue-50 text-blue-900 border border-blue-200 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded';
-        } else {
-          statusBadge.className = 'bg-gray-100 text-gray-700 border border-gray-200 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded';
-        }
-      }
-
-      // Restore Appearance & Top 10 settings
-      const sbPos = document.getElementById('post-sidebar-position');
-      if (sbPos) sbPos.value = p.sidebarPosition || 'right';
-      const showFeat = document.getElementById('post-show-featured-image');
-      if (showFeat) showFeat.value = p.showFeaturedImage === false || p.showFeaturedImage === 'No' || p.showFeaturedImage === 'no' ? 'No' : 'Yes';
-      const top10Count = document.getElementById('top10-visit-count');
-      if (top10Count) top10Count.value = p.top10VisitCount !== undefined ? p.top10VisitCount : (p.views || 0);
       const top10Dis = document.getElementById('top10-disable-display');
       if (top10Dis) top10Dis.checked = !!p.disablePopularPostsDisplay;
       const top10Ex = document.getElementById('top10-exclude-list');
@@ -9656,7 +9668,7 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       showToast('Editing Post', p.title);
     }
 
-    function savePost(status = 'draft') {
+    async function savePost(status = 'draft') {
       const rawTitle = document.getElementById('post-title').value.trim() || 'Untitled Post';
       const title = autoLinkifyString(rawTitle);
       const rawContent = document.getElementById('editor-content').innerHTML;
@@ -9693,11 +9705,24 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       });
 
       const existingIndex = posts.findIndex(p => p.id === currentPostId || p.slug === slug);
+      const seoTitleInput = document.getElementById('snippet-title')?.value.trim() || '';
+      const seoDescInput = document.getElementById('snippet-description')?.value.trim() || '';
+      const excerptInput = document.getElementById('post-excerpt')?.value.trim() || '';
+      const socialTitleInput = document.getElementById('social-custom-title')?.value.trim() || '';
+      const socialDescInput = document.getElementById('social-custom-desc')?.value.trim() || '';
+      const schemaTypeInput = document.getElementById('schema-type-select')?.value || 'NewsArticle';
+
       const postObj = {
         id: currentPostId || slug,
         title: title,
         slug: slug,
         content: content,
+        excerpt: excerptInput,
+        metaTitle: seoTitleInput,
+        metaDescription: seoDescInput,
+        socialTitle: socialTitleInput,
+        socialDescription: socialDescInput,
+        schemaType: schemaTypeInput,
         focusKeyword: focusKw,
         seoScore: seoScore,
         status: status,
@@ -9744,13 +9769,12 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           else extractedParagraphs = ['Editorial coverage from GudTree newsroom.'];
         }
 
-        const snippetDesc = document.getElementById('snippet-description')?.value || '';
-        const cleanExcerpt = snippetDesc.replace('%excerpt%', '').trim() || (extractedParagraphs[0] ? extractedParagraphs[0].slice(0, 160) + '...' : 'Latest analytical coverage from GudTree Editorial desk.');
+        const snippetDesc = seoDescInput || '';
+        const cleanExcerpt = excerptInput || snippetDesc.replace('%excerpt%', '').trim() || (extractedParagraphs[0] ? extractedParagraphs[0].replace(/<[^>]+>/g, '').slice(0, 160).trim() : 'Latest analytical coverage from GudTree Editorial desk.');
 
         let placementVal = 'category';
         if (homepagePlacement === 'top3') placementVal = 'top3';
         else if (homepagePlacement === 'top10') placementVal = 'top10';
-        else if (homepagePlacement === 'top3') placementVal = 'top3';
         else if (homepagePlacement === 'latest-news') placementVal = 'latest-news';
         else if (homepagePlacement === 'best-month') placementVal = 'best-month';
 
@@ -9766,8 +9790,15 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           authorRole: 'Senior Editor',
           authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300',
           image: postObj.featuredImage,
-          readTime: `${Math.max(2, Math.ceil(tempDiv.innerText.split(/\\s+/).length / 150))} min read`,
+          readTime: `${Math.max(2, Math.ceil(tempDiv.innerText.split(/\s+/).length / 150))} min read`,
           excerpt: cleanExcerpt,
+          metaTitle: seoTitleInput || undefined,
+          metaDescription: snippetDesc || undefined,
+          socialTitle: socialTitleInput || undefined,
+          socialDescription: socialDescInput || undefined,
+          schemaType: schemaTypeInput || undefined,
+          primaryKeyword: focusKw || undefined,
+          focusKeyword: focusKw || undefined,
           content: content,
           placement: placementVal,
           isBreaking: breakingTicker,
@@ -9783,17 +9814,22 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           sections: []
         };
 
-        adminFetch('/api/articles', {
+        const apiRes = await adminFetch('/api/articles', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(apiPayload)
-        }).then(r => r.json()).then(res => {
-          console.log('Synchronized article with Next.js live server:', res);
-        }).catch(err => {
-          console.warn('API sync fallback to localStorage:', err);
         });
+        const apiJson = await apiRes.json().catch(() => ({}));
+        if (!apiRes.ok) {
+          console.error('Article API save failed:', apiRes.status, apiJson);
+          showToast('Save Failed', apiJson.error || `Server error (${apiRes.status}) while saving article.`);
+          return;
+        }
+        console.log('Synchronized article with Next.js live server:', apiJson);
       } catch (err) {
-        console.warn('Payload build error:', err);
+        console.warn('Payload build/save error:', err);
+        showToast('Save Warning', 'Could not reach server API; changes only saved locally.');
+        return;
       }
 
       const statusBadge = document.getElementById('placement-status-badge');
@@ -11885,8 +11921,17 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
 
     function buildArticleHtmlFromData(art, existingContent = '') {
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      if (art.content && /<(p|h[1-6]|figure|div|ul|ol|blockquote)/i.test(art.content)) {
-        return art.content;
+      let rawContent = String(art.content || '');
+      if (/&lt;(?:blockquote|p|h[1-6]|div|ul|ol|table|section)/i.test(rawContent)) {
+        rawContent = rawContent
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;|&apos;/g, "'")
+          .replace(/&amp;/g, '&');
+      }
+      if (rawContent && /<(p|h[1-6]|figure|div|ul|ol|blockquote|table|section|article)[\s>]/i.test(rawContent)) {
+        return rawContent;
       }
       if (Array.isArray(art.sections) && art.sections.length > 0) {
         const parts = [];
@@ -11955,7 +12000,13 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
                 title: art.title,
                 slug: art.slug,
                 content: buildArticleHtmlFromData(art, existing?.content || ''),
-                focusKeyword: art.focusKeyword || existing?.focusKeyword || '',
+                excerpt: art.excerpt || existing?.excerpt || '',
+                metaTitle: art.metaTitle || existing?.metaTitle || '',
+                metaDescription: art.metaDescription || existing?.metaDescription || '',
+                socialTitle: art.socialTitle || existing?.socialTitle || '',
+                socialDescription: art.socialDescription || existing?.socialDescription || '',
+                schemaType: art.schemaType || existing?.schemaType || 'NewsArticle',
+                focusKeyword: art.focusKeyword || art.primaryKeyword || existing?.focusKeyword || '',
                 seoScore: art.seoScore || existing?.seoScore || 85,
                 status: (art.status || 'published').toLowerCase() === 'published' ? 'published' : 'draft',
                 visibility: 'Public',
@@ -13304,7 +13355,7 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           method: 'DELETE',
           credentials: 'same-origin',
         });
-      } catch (e) {}
+      } catch (e) { }
 
       localStorage.removeItem('gudtree_auth_token');
       localStorage.removeItem('gudtree_auth_session');

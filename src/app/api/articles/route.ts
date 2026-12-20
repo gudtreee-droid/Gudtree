@@ -1,27 +1,50 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getArticles, getArticleSummaries, saveArticles } from '@/data/db';
 import { Article } from '@/types';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import {
   getArticlesFromDB,
+  overlayDBArticles,
   upsertArticleInDB,
   deleteArticleFromDB,
+  unescapeDoubleEscapedHtml,
 } from '@/lib/supabaseService';
-import { stripArticleForCard, stripArticleForSummary } from '@/lib/articleSummary';
+import { getCategorySlug } from '@/data/categories';
+import { stripArticleForCard } from '@/lib/articleSummary';
 import { verifyAdminAuth } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
+
+function revalidateArticleRoutes(article: Partial<Article>) {
+  try {
+    revalidatePath('/');
+    revalidatePath('/blog');
+    revalidatePath('/sitemap.xml');
+    if (article.category) {
+      const catSlug = getCategorySlug(article.category);
+      revalidatePath(`/category/${catSlug}`);
+      if (article.slug) {
+        revalidatePath(`/${catSlug}/${article.slug}`);
+      }
+    }
+  } catch (err) {
+    console.warn('revalidatePath warning:', err);
+  }
+}
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const summaryOnly = searchParams.get('summary') === '1';
 
-  // Return local articles (populated with latest live scraped data)
-  const articles = summaryOnly ? getArticleSummaries().map(stripArticleForCard) : getArticles();
-  if (articles && articles.length > 0) {
+  // Return local articles overlaid with any persisted Supabase edits
+  const baseArticles = summaryOnly ? getArticleSummaries().map(stripArticleForCard) : getArticles();
+  if (baseArticles && baseArticles.length > 0) {
+    const articles = summaryOnly ? baseArticles : await overlayDBArticles(baseArticles);
     return NextResponse.json(articles, {
       headers: summaryOnly
         ? { 'Cache-Control': 'public, max-age=120, s-maxage=300, stale-while-revalidate=600' }
-        : undefined,
+        : { 'Cache-Control': 'no-store' },
     });
   }
 
@@ -60,10 +83,20 @@ export async function POST(request: Request) {
       newArticle.id = newArticle.slug;
     }
 
-    // 1. Save to Supabase
-    await upsertArticleInDB(newArticle);
+    if (newArticle.content) {
+      newArticle.content = unescapeDoubleEscapedHtml(newArticle.content);
+    }
 
-    // 2. Backup to local JSON
+    // 1. Save to Supabase
+    const dbSaved = await upsertArticleInDB(newArticle);
+    if (isSupabaseConfigured && !dbSaved) {
+      return NextResponse.json(
+        { error: 'Failed to persist article to Supabase database.' },
+        { status: 500 }
+      );
+    }
+
+    // 2. Backup to local JSON (best-effort in serverless)
     const articles = getArticles();
     const existingIndex = articles.findIndex(
       (art) => (newArticle.id && art.id === newArticle.id) || art.slug === newArticle.slug
@@ -77,6 +110,7 @@ export async function POST(request: Request) {
       updated = [newArticle, ...articles];
     }
     saveArticles(updated);
+    revalidateArticleRoutes(newArticle);
 
     return NextResponse.json(newArticle, { status: 201 });
   } catch (e) {
@@ -113,8 +147,18 @@ export async function PUT(request: Request) {
       updatedArticle.id = updatedArticle.slug;
     }
 
+    if (updatedArticle.content) {
+      updatedArticle.content = unescapeDoubleEscapedHtml(updatedArticle.content);
+    }
+
     // 1. Save to Supabase
-    await upsertArticleInDB(updatedArticle);
+    const dbSaved = await upsertArticleInDB(updatedArticle);
+    if (isSupabaseConfigured && !dbSaved) {
+      return NextResponse.json(
+        { error: 'Failed to persist article to Supabase database.' },
+        { status: 500 }
+      );
+    }
 
     // 2. Backup to local JSON
     const articles = getArticles();
@@ -130,6 +174,7 @@ export async function PUT(request: Request) {
       updatedList = [...articles];
     }
     saveArticles(updatedList);
+    revalidateArticleRoutes(updatedArticle);
 
     return NextResponse.json(updatedArticle);
   } catch (e) {

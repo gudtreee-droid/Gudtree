@@ -44,9 +44,71 @@ export function mapRowToArticle(row: any): Article {
   } as Article;
 }
 
+export function unescapeDoubleEscapedHtml(raw: string): string {
+  if (!raw || typeof raw !== 'string') return raw;
+  if (!/&lt;(?:blockquote|p|h[1-6]|div|ul|ol|table|section)/i.test(raw)) {
+    return raw;
+  }
+  return raw
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+export interface SeoOverrideEntry {
+  socialTitle?: string;
+  socialDescription?: string;
+  schemaType?: string;
+  focusKeyword?: string;
+}
+
+async function getSeoOverridesMap(): Promise<Record<string, SeoOverrideEntry>> {
+  if (!isSupabaseConfigured) return {};
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('site_settings')
+      .select('description')
+      .eq('id', 'article_seo_overrides')
+      .maybeSingle();
+    if (error || !data?.description) return {};
+    const parsed = JSON.parse(data.description);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+async function saveSeoOverrideForSlug(slug: string, entry: SeoOverrideEntry): Promise<void> {
+  if (!isSupabaseConfigured || !slug) return;
+  try {
+    const current = await getSeoOverridesMap();
+    const cleaned: SeoOverrideEntry = {
+      ...(entry.socialTitle ? { socialTitle: entry.socialTitle } : {}),
+      ...(entry.socialDescription ? { socialDescription: entry.socialDescription } : {}),
+      ...(entry.schemaType ? { schemaType: entry.schemaType } : {}),
+      ...(entry.focusKeyword ? { focusKeyword: entry.focusKeyword } : {}),
+    };
+    if (Object.keys(cleaned).length > 0) {
+      current[slug] = { ...(current[slug] || {}), ...cleaned };
+    }
+    await supabaseAdmin.from('site_settings').upsert({
+      id: 'article_seo_overrides',
+      name: 'Article SEO Overrides',
+      description: JSON.stringify(current),
+      updated_at: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.warn('saveSeoOverrideForSlug warning:', err);
+  }
+}
+
 // Helper to convert Article interface to Supabase row
 export function mapArticleToRow(art: Article): any {
+  const cleanContent = unescapeDoubleEscapedHtml(art.content || '');
   return {
+    id: art.id || art.slug,
     slug: art.slug || art.id,
     title: art.title,
     category: art.category,
@@ -61,7 +123,7 @@ export function mapArticleToRow(art: Article): any {
     image_url: art.image || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200',
     read_time: art.readTime || '4 min read',
     excerpt: art.excerpt || '',
-    content: art.content || '',
+    content: cleanContent,
     placement: art.placement || 'category',
     homepage_priority: (art as any).homepagePriority || 'Normal',
     is_breaking: Boolean(art.isBreaking),
@@ -71,21 +133,146 @@ export function mapArticleToRow(art: Article): any {
     publish_date: (art as any).publishDate || new Date().toISOString().split('T')[0],
     publish_time: (art as any).publishTime || '09:00',
     publish_timezone: (art as any).publishTimezone || 'GST',
-    ...(art.metaTitle ? { meta_title: art.metaTitle } : {}),
-    ...(art.metaDescription ? { meta_description: art.metaDescription } : {}),
-    ...(art.keywords ? { keywords: art.keywords } : {}),
-    ...(art.primaryKeyword ? { primary_keyword: art.primaryKeyword } : {}),
+    meta_title: art.metaTitle || null,
+    meta_description: art.metaDescription || null,
+    keywords: art.keywords || null,
+    primary_keyword: art.primaryKeyword || art.focusKeyword || null,
     ...(typeof art.viewsCount === 'number' ? { views_count: art.viewsCount } : {}),
     ...(typeof art.likesCount === 'number' ? { likes_count: art.likesCount } : {}),
     paragraphs: art.paragraphs || [],
     sections: art.sections || [],
+    updated_at: new Date().toISOString(),
   };
 }
 
 // --- ARTICLES OPERATIONS ---
 export async function getArticlesFromDB(): Promise<Article[] | null> {
-  // Cleared for architectural sitemap and user flow mapping phase
+  // Canonical article list comes from src/data/articles.json; use overlayDBArticles for persisted edits
   return [];
+}
+
+export async function overlayDBArticles(baseArticles: Article[]): Promise<Article[]> {
+  if (!isSupabaseConfigured) return baseArticles;
+  try {
+    const [{ data, error }, overrides] = await Promise.all([
+      supabaseAdmin
+        .from('articles')
+        .select('slug, title, category, subcategory, tag, image_url, meta_title, meta_description, excerpt, primary_keyword, keywords, status, content, updated_at'),
+      getSeoOverridesMap(),
+    ]);
+
+    if (error || !data || data.length === 0) return baseArticles;
+
+    const bySlug = new Map<string, any>();
+    for (const row of data) {
+      if (row.slug) bySlug.set(row.slug, row);
+    }
+
+    const baseSlugs = new Set(baseArticles.map((a) => a.slug));
+    const merged = baseArticles.map((art) => {
+      const row = bySlug.get(art.slug);
+      const ov = overrides[art.slug] || {};
+      if (!row && !overrides[art.slug]) return art;
+      const cleanDbContent = row?.content ? unescapeDoubleEscapedHtml(row.content) : '';
+      const isFreshEdit = row?.updated_at && String(row.updated_at) > '2026-12-20T00:00:00Z';
+      return {
+        ...art,
+        ...(row?.title && isFreshEdit ? { title: row.title } : {}),
+        ...(row?.category && isFreshEdit ? { category: row.category } : {}),
+        ...(row?.subcategory && isFreshEdit ? { subcategory: row.subcategory } : {}),
+        ...(row?.tag && isFreshEdit ? { tag: row.tag } : {}),
+        ...(row?.image_url && isFreshEdit ? { image: row.image_url } : {}),
+        ...(row?.meta_title ? { metaTitle: row.meta_title } : {}),
+        ...(row?.meta_description ? { metaDescription: row.meta_description } : {}),
+        ...(row?.excerpt ? { excerpt: row.excerpt } : {}),
+        ...(row?.primary_keyword ? { primaryKeyword: row.primary_keyword, focusKeyword: row.primary_keyword } : {}),
+        ...(row?.keywords ? { keywords: row.keywords } : {}),
+        ...(row?.status ? { status: row.status } : {}),
+        ...(cleanDbContent && isFreshEdit ? { content: cleanDbContent } : {}),
+        ...(ov.socialTitle ? { socialTitle: ov.socialTitle } : {}),
+        ...(ov.socialDescription ? { socialDescription: ov.socialDescription } : {}),
+        ...(ov.schemaType ? { schemaType: ov.schemaType } : {}),
+        ...(ov.focusKeyword ? { focusKeyword: ov.focusKeyword } : {}),
+      };
+    });
+
+    // Include brand-new articles created in Admin after 2026-12-20
+    const newAdminArticles = data
+      .filter((row: any) => row.slug && !baseSlugs.has(row.slug) && row.updated_at && String(row.updated_at) > '2026-12-20T00:00:00Z')
+      .map((row: any) => {
+        const mapped = mapRowToArticle(row);
+        const ov = overrides[row.slug] || {};
+        return {
+          ...mapped,
+          content: unescapeDoubleEscapedHtml(mapped.content || ''),
+          ...(ov.socialTitle ? { socialTitle: ov.socialTitle } : {}),
+          ...(ov.socialDescription ? { socialDescription: ov.socialDescription } : {}),
+          ...(ov.schemaType ? { schemaType: ov.schemaType } : {}),
+          ...(ov.focusKeyword ? { focusKeyword: ov.focusKeyword } : {}),
+        };
+      });
+
+    return [...newAdminArticles, ...merged];
+  } catch (err) {
+    console.warn('overlayDBArticles warning:', err);
+    return baseArticles;
+  }
+}
+
+export async function overlaySingleDBArticle(slug: string, baseArticle: Article | undefined): Promise<Article | undefined> {
+  if (!isSupabaseConfigured) return baseArticle;
+  try {
+    const [{ data, error }, overrides] = await Promise.all([
+      supabaseAdmin
+        .from('articles')
+        .select('*')
+        .eq('slug', slug)
+        .maybeSingle(),
+      getSeoOverridesMap(),
+    ]);
+
+    const ov = overrides[slug] || {};
+    if ((error || !data) && !overrides[slug]) return baseArticle;
+
+    if (!baseArticle && data) {
+      const mapped = mapRowToArticle(data);
+      return {
+        ...mapped,
+        content: unescapeDoubleEscapedHtml(mapped.content || ''),
+        ...(ov.socialTitle ? { socialTitle: ov.socialTitle } : {}),
+        ...(ov.socialDescription ? { socialDescription: ov.socialDescription } : {}),
+        ...(ov.schemaType ? { schemaType: ov.schemaType } : {}),
+        ...(ov.focusKeyword ? { focusKeyword: ov.focusKeyword } : {}),
+      };
+    }
+
+    if (!baseArticle) return undefined;
+
+    const cleanDbContent = data?.content ? unescapeDoubleEscapedHtml(data.content) : '';
+    const isFreshEdit = data?.updated_at && String(data.updated_at) > '2026-12-20T00:00:00Z';
+
+    return {
+      ...baseArticle,
+      ...(data?.title && isFreshEdit ? { title: data.title } : {}),
+      ...(data?.category && isFreshEdit ? { category: data.category } : {}),
+      ...(data?.subcategory && isFreshEdit ? { subcategory: data.subcategory } : {}),
+      ...(data?.tag && isFreshEdit ? { tag: data.tag } : {}),
+      ...(data?.image_url && isFreshEdit ? { image: data.image_url } : {}),
+      ...(data?.meta_title ? { metaTitle: data.meta_title } : {}),
+      ...(data?.meta_description ? { metaDescription: data.meta_description } : {}),
+      ...(data?.excerpt ? { excerpt: data.excerpt } : {}),
+      ...(data?.primary_keyword ? { primaryKeyword: data.primary_keyword, focusKeyword: data.primary_keyword } : {}),
+      ...(data?.keywords ? { keywords: data.keywords } : {}),
+      ...(data?.status ? { status: data.status } : {}),
+      ...(cleanDbContent && isFreshEdit ? { content: cleanDbContent } : {}),
+      ...(ov.socialTitle ? { socialTitle: ov.socialTitle } : {}),
+      ...(ov.socialDescription ? { socialDescription: ov.socialDescription } : {}),
+      ...(ov.schemaType ? { schemaType: ov.schemaType } : {}),
+      ...(ov.focusKeyword ? { focusKeyword: ov.focusKeyword } : {}),
+    };
+  } catch {
+    return baseArticle;
+  }
 }
 
 export async function upsertArticleInDB(article: Article): Promise<boolean> {
@@ -100,6 +287,14 @@ export async function upsertArticleInDB(article: Article): Promise<boolean> {
       console.error('Supabase upsertArticle error:', error.message);
       return false;
     }
+
+    await saveSeoOverrideForSlug(row.slug, {
+      socialTitle: article.socialTitle,
+      socialDescription: article.socialDescription,
+      schemaType: article.schemaType,
+      focusKeyword: article.focusKeyword || article.primaryKeyword,
+    });
+
     return true;
   } catch (err) {
     console.error('Supabase upsertArticle exception:', err);

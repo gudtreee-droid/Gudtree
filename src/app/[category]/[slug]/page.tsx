@@ -2,7 +2,7 @@ import React from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Metadata } from 'next';
 import { getArticles, getArticleBySlug, getSiteConfig } from '@/data/db';
-import { getArticlesFromDB } from '@/lib/supabaseService';
+import { getArticlesFromDB, overlaySingleDBArticle } from '@/lib/supabaseService';
 import { getCategorySlug } from '@/data/categories';
 import { stripArticleForCard } from '@/lib/articleSummary';
 import GudTreeArticleView from '@/components/gudtree/GudTreeArticleView';
@@ -12,6 +12,8 @@ import {
   buildArticleJsonLd,
   selectArticleRecommendations,
 } from '@/lib/articlePageHelpers';
+
+export const revalidate = 60;
 
 interface PageProps {
   params: Promise<{
@@ -31,17 +33,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dbArticles = await getArticlesFromDB();
-  const article =
-    dbArticles?.find((a) => a.slug === slug || a.id === slug) || getArticleBySlug(slug);
+  const baseArticle = getArticleBySlug(slug);
+  const article = await overlaySingleDBArticle(slug, baseArticle);
   return buildArticleMetadata(article);
 }
 
 export default async function CategoryArticleDetailPage({ params }: PageProps) {
   const { category, slug } = await params;
   const dbArticles = await getArticlesFromDB();
-  const article =
+  const baseArticle =
     dbArticles?.find((a) => a.slug === slug || a.id === slug) || getArticleBySlug(slug);
+  const article = await overlaySingleDBArticle(slug, baseArticle);
 
   if (!article) {
     notFound();
