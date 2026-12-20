@@ -24,6 +24,37 @@ const nextConfig = {
         destination: '/sitemap.xml',
         permanent: true,
       },
+      // 301 Redirection for merged legacy categories and their articles
+      {
+        source: '/category/women-s-health',
+        destination: '/category/pcos-hormones',
+        permanent: true,
+      },
+      {
+        source: '/category/low-sugar',
+        destination: '/category/diabetes-low-gi',
+        permanent: true,
+      },
+      {
+        source: '/category/clean-pantry',
+        destination: '/category/desi-pantry',
+        permanent: true,
+      },
+      {
+        source: '/women-s-health/:slug',
+        destination: '/pcos-hormones/:slug',
+        permanent: true,
+      },
+      {
+        source: '/low-sugar/:slug',
+        destination: '/diabetes-low-gi/:slug',
+        permanent: true,
+      },
+      {
+        source: '/clean-pantry/:slug',
+        destination: '/desi-pantry/:slug',
+        permanent: true,
+      },
       {
         source: '/market-analysis',
         destination: '/',
