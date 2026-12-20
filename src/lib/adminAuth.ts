@@ -2,8 +2,8 @@ import crypto from 'crypto';
 import { getAdminPasswordFromDB } from './supabaseService';
 
 // Fallback configuration if not provided in environment
-const DEFAULT_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const DEFAULT_PASSWORD = process.env.ADMIN_PASSWORD || 'GudTree@Secured2026!';
+const DEFAULT_USERNAME = process.env.ADMIN_USERNAME || 'Gudtree';
+const DEFAULT_PASSWORD = process.env.ADMIN_PASSWORD || 'Gudtree2019@';
 const JWT_SECRET =
   process.env.ADMIN_JWT_SECRET ||
   '9126933069cfcc8fa80e7fd9cf18f5ec0cc020dfd94373d1a49a28ebdfb59c84';
@@ -156,9 +156,7 @@ export async function verifyAdminCredentials(
   // Allowed admin usernames
   const allowedUsers = new Set([
     DEFAULT_USERNAME.toLowerCase(),
-    'contact@gudtree.in',
     'gudtree',
-    'superadmin',
   ]);
 
   if (!allowedUsers.has(cleanUser)) {
