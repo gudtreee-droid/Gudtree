@@ -13,7 +13,7 @@ import {
   selectArticleRecommendations,
 } from '@/lib/articlePageHelpers';
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 interface PageProps {
   params: Promise<{

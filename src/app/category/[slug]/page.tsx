@@ -6,7 +6,7 @@ import { getArticleSummaries, getCategories, getSiteConfig } from '@/data/db';
 import { overlayDBArticles } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
 
-export const revalidate = 60;
+export const revalidate = 300;
 import { getBlogUrl } from '@/lib/blogUrl';
 import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 import GudTreeCategoryPageView from '@/components/gudtree/GudTreeCategoryPageView';
@@ -65,7 +65,7 @@ export default async function CategorySlugPage({ params }: CategoryPageProps) {
   );
   const catName = catObj?.name || catSlug.charAt(0).toUpperCase() + catSlug.slice(1);
 
-  const rawArticles = await overlayDBArticles(getArticleSummaries());
+  const rawArticles = await overlayDBArticles(getArticleSummaries(), { summaryOnly: true });
   const allArticles = rawArticles
     .filter((a) => (a.status || 'Published').toLowerCase() === 'published')
     .map(stripArticleForCard);

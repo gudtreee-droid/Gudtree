@@ -6,7 +6,7 @@ import { stripArticleForCard } from '@/lib/articleSummary';
 import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 import GudTreeArchiveClient from '@/components/gudtree/GudTreeArchiveClient';
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
   const siteConfig = getSiteConfig();
@@ -40,7 +40,7 @@ export function generateMetadata(): Metadata {
 export default async function BlogPage() {
   const siteConfig = getSiteConfig();
   const baseUrl = getSiteBaseUrl();
-  const allArticles = (await overlayDBArticles(getArticleSummaries()))
+  const allArticles = (await overlayDBArticles(getArticleSummaries(), { summaryOnly: true }))
     .filter((a) => (a.status || 'Published').toLowerCase() === 'published')
     .map(stripArticleForCard);
 

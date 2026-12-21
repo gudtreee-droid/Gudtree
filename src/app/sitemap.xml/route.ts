@@ -26,7 +26,7 @@ function toIsoDate(raw?: string, fallback = '2026-11-25T00:00:00.000Z'): string 
 export async function GET() {
   const baseUrl = getSiteBaseUrl();
 
-  const articles = await overlayDBArticles(getArticles()).catch(() => getArticles());
+  const articles = await overlayDBArticles(getArticles(), { summaryOnly: true }).catch(() => getArticles());
   const categories = getCategories();
 
   const publishedArticles = articles.filter((article) => {

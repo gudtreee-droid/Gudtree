@@ -4,7 +4,7 @@ import { getArticleSummaries } from '@/data/db';
 import { overlayDBArticles } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
 
-export const revalidate = 60;
+export const revalidate = 300;
 import { BLOG_SHELF_TABS } from '@/data/blogShelfTabs';
 import { getSiteBaseUrl } from '@/lib/siteUrl';
 import GudTreeHomeView from '@/components/gudtree/GudTreeHomeView';
@@ -90,7 +90,7 @@ function selectInitialHomeArticles(allArticles: Article[]): Article[] {
 }
 
 export default async function HomePage() {
-  const rawArticles = (await overlayDBArticles(getArticleSummaries()))
+  const rawArticles = (await overlayDBArticles(getArticleSummaries(), { summaryOnly: true }))
     .filter((a) => (a.status || 'Published').toLowerCase() === 'published');
   const slimArticles = selectInitialHomeArticles(rawArticles).map(stripArticleForCard);
 

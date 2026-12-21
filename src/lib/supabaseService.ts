@@ -1,4 +1,5 @@
 import { supabaseAdmin, supabase, isSupabaseConfigured } from './supabase';
+import { uploadImage } from './imagekit';
 import { Article, CategoryInfo } from '@/types';
 import { siteConfig } from '@/data/siteConfig';
 import { ARTICLES } from '@/data/articles';
@@ -151,20 +152,26 @@ export async function getArticlesFromDB(): Promise<Article[] | null> {
   return [];
 }
 
-export async function overlayDBArticles(baseArticles: Article[]): Promise<Article[]> {
+export async function overlayDBArticles(
+  baseArticles: Article[],
+  options: { summaryOnly?: boolean } = {}
+): Promise<Article[]> {
   if (!isSupabaseConfigured) return baseArticles;
+  const { summaryOnly = false } = options;
   try {
+    const selectCols = summaryOnly
+      ? 'slug, title, category, subcategory, tag, image_url, meta_title, meta_description, excerpt, primary_keyword, keywords, status, updated_at'
+      : 'slug, title, category, subcategory, tag, image_url, meta_title, meta_description, excerpt, primary_keyword, keywords, status, content, updated_at';
+
     const [{ data, error }, overrides] = await Promise.all([
-      supabaseAdmin
-        .from('articles')
-        .select('slug, title, category, subcategory, tag, image_url, meta_title, meta_description, excerpt, primary_keyword, keywords, status, content, updated_at'),
+      supabaseAdmin.from('articles').select(selectCols),
       getSeoOverridesMap(),
     ]);
 
     if (error || !data || data.length === 0) return baseArticles;
 
     const bySlug = new Map<string, any>();
-    for (const row of data) {
+    for (const row of data as any[]) {
       if (row.slug) bySlug.set(row.slug, row);
     }
 
@@ -173,15 +180,16 @@ export async function overlayDBArticles(baseArticles: Article[]): Promise<Articl
       const row = bySlug.get(art.slug);
       const ov = overrides[art.slug] || {};
       if (!row && !overrides[art.slug]) return art;
-      const cleanDbContent = row?.content ? unescapeDoubleEscapedHtml(row.content) : '';
+      const cleanDbContent = !summaryOnly && row?.content ? unescapeDoubleEscapedHtml(row.content) : '';
       const isFreshEdit = row?.updated_at && String(row.updated_at) > '2026-12-20T00:00:00Z';
+      const safeImage = row?.image_url && !String(row.image_url).startsWith('data:') ? row.image_url : '';
       return {
         ...art,
         ...(row?.title && isFreshEdit ? { title: row.title } : {}),
         ...(row?.category && isFreshEdit ? { category: row.category } : {}),
         ...(row?.subcategory && isFreshEdit ? { subcategory: row.subcategory } : {}),
         ...(row?.tag && isFreshEdit ? { tag: row.tag } : {}),
-        ...(row?.image_url && isFreshEdit ? { image: row.image_url } : {}),
+        ...(safeImage && isFreshEdit ? { image: safeImage } : {}),
         ...(row?.meta_title ? { metaTitle: row.meta_title } : {}),
         ...(row?.meta_description ? { metaDescription: row.meta_description } : {}),
         ...(row?.excerpt ? { excerpt: row.excerpt } : {}),
@@ -197,14 +205,15 @@ export async function overlayDBArticles(baseArticles: Article[]): Promise<Articl
     });
 
     // Include brand-new articles created in Admin after 2026-12-20
-    const newAdminArticles = data
+    const newAdminArticles = (data as any[])
       .filter((row: any) => row.slug && !baseSlugs.has(row.slug) && row.updated_at && String(row.updated_at) > '2026-12-20T00:00:00Z')
       .map((row: any) => {
         const mapped = mapRowToArticle(row);
         const ov = overrides[row.slug] || {};
         return {
           ...mapped,
-          content: unescapeDoubleEscapedHtml(mapped.content || ''),
+          image: mapped.image && !mapped.image.startsWith('data:') ? mapped.image : '/icon.png',
+          content: summaryOnly ? '' : unescapeDoubleEscapedHtml(mapped.content || ''),
           ...(ov.socialTitle ? { socialTitle: ov.socialTitle } : {}),
           ...(ov.socialDescription ? { socialDescription: ov.socialDescription } : {}),
           ...(ov.schemaType ? { schemaType: ov.schemaType } : {}),
@@ -278,7 +287,15 @@ export async function overlaySingleDBArticle(slug: string, baseArticle: Article 
 export async function upsertArticleInDB(article: Article): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
   try {
-    const row = mapArticleToRow(article);
+    let resolvedArticle = article;
+    if (article.image && article.image.startsWith('data:image/')) {
+      const slugBase = (article.slug || article.id || `article-${Date.now()}`).slice(0, 60);
+      const uploaded = await uploadImage(article.image, `${slugBase}.jpg`, '/gudtree-articles');
+      if (uploaded.success && uploaded.url) {
+        resolvedArticle = { ...article, image: `${uploaded.url}?tr=w-1200,q-80,f-auto` };
+      }
+    }
+    const row = mapArticleToRow(resolvedArticle);
     const { error } = await supabaseAdmin
       .from('articles')
       .upsert(row, { onConflict: 'slug' });
