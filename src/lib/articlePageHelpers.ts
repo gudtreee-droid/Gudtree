@@ -107,11 +107,12 @@ export function buildArticleMetadata(article: Article | undefined): Metadata {
     }
   })();
 
-  const absoluteImageUrl = article.image
-    ? article.image.startsWith('http')
-      ? article.image
-      : `${baseUrl}${article.image.startsWith('/') ? '' : '/'}${article.image}`
-    : `${baseUrl}/icon.png`;
+  const absoluteImageUrl =
+    article.image && !article.image.startsWith('data:')
+      ? article.image.startsWith('http')
+        ? article.image
+        : `${baseUrl}${article.image.startsWith('/') ? '' : '/'}${article.image}`
+      : `${baseUrl}/icon.png`;
 
   const shouldIndex = !article.noIndex;
 
