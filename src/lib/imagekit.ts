@@ -29,9 +29,12 @@ export async function uploadImage(
       folder,
       useUniqueFileName: true,
     });
+    const optimizedUrl = result.url.includes('?tr=')
+      ? result.url
+      : `${result.url}?tr=w-1200,q-82,f-auto`;
     return {
       success: true,
-      url: result.url,
+      url: optimizedUrl,
       thumbnailUrl: result.thumbnailUrl,
       fileId: result.fileId,
       name: result.name,

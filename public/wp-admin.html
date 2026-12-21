@@ -7727,8 +7727,10 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            const mimeType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-            const compressedDataUrl = canvas.toDataURL(mimeType, quality);
+            const webpDataUrl = canvas.toDataURL('image/webp', quality);
+            const compressedDataUrl = webpDataUrl.startsWith('data:image/webp')
+              ? webpDataUrl
+              : canvas.toDataURL('image/jpeg', quality);
             resolve(compressedDataUrl);
           };
           img.onerror = () => resolve(e.target.result);
@@ -7738,8 +7740,27 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       });
     }
 
+    async function uploadCompressedToImageKit(file, folder = '/gudtree-articles') {
+      const compressedDataUrl = await compressImageFile(file, 1400, 1400, 0.85);
+      const baseName = (file.name || 'image').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9-_]/g, '-').slice(0, 60);
+      const res = await fetch('/api/imagekit/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          file: compressedDataUrl,
+          fileName: `${baseName || 'img'}-${Date.now()}.webp`,
+          folder,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success || !json.url) {
+        throw new Error(json.error || 'ImageKit upload failed');
+      }
+      return json.url;
+    }
+
     async function processUploadedFiles(files) {
-      showToast('Processing Upload...', 'Optimizing device image for web publication.');
+      showToast('Optimizing & Uploading...', 'Compressing image & uploading to ImageKit CDN.');
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         if (!file.type.startsWith('image/')) {
@@ -7748,11 +7769,11 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
         }
 
         try {
-          const dataUrl = await compressImageFile(file);
+          const cdnUrl = await uploadCompressedToImageKit(file, '/gudtree-articles');
           const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
           const newMedia = {
             id: 'm_' + Date.now() + '_' + i,
-            url: dataUrl,
+            url: cdnUrl,
             name: file.name,
             alt: cleanName || 'Uploaded Media'
           };
@@ -7764,10 +7785,10 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
           renderMediaGrid();
           selectMediaById(newMedia.id);
 
-          showToast('Uploaded from Device! 📷', `"${file.name}" is selected in Media Library.`);
+          showToast('Uploaded to ImageKit CDN! 📷', `"${file.name}" compressed & ready.`);
         } catch (err) {
           console.error('File process error:', err);
-          showToast('Upload Error', 'Could not process selected image file.');
+          showToast('Upload Error', err.message || 'Could not upload image to ImageKit.');
         }
       }
     }
@@ -8806,18 +8827,18 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       `).join('');
     }
 
-    function handleStoryPosterDeviceUpload(event) {
+    async function handleStoryPosterDeviceUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        document.getElementById('new-story-poster').value = dataUrl;
-        updateStoryPosterPreview(dataUrl);
-        showToast('Poster Uploaded', `${file.name} set as story cover poster.`);
-      };
-      reader.readAsDataURL(file);
+      try {
+        showToast('Uploading Poster...', 'Compressing & uploading to ImageKit CDN.');
+        const cdnUrl = await uploadCompressedToImageKit(file, '/gudtree-stories');
+        document.getElementById('new-story-poster').value = cdnUrl;
+        updateStoryPosterPreview(cdnUrl);
+        showToast('Poster Uploaded', `${file.name} uploaded to ImageKit CDN.`);
+      } catch (err) {
+        showToast('Upload Error', err.message || 'ImageKit upload failed.');
+      }
     }
 
     function updateStoryPosterPreview(url) {
@@ -8827,20 +8848,20 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       }
     }
 
-    function handleStorySlideDeviceUpload(event) {
+    async function handleStorySlideDeviceUpload(event) {
       const file = event.target.files?.[0];
       if (!file || activeSlideUploadIndex === null) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
+      try {
+        showToast('Uploading Slide...', 'Compressing & uploading to ImageKit CDN.');
+        const cdnUrl = await uploadCompressedToImageKit(file, '/gudtree-stories');
         if (storyEditorSlides[activeSlideUploadIndex]) {
-          storyEditorSlides[activeSlideUploadIndex].bg = dataUrl;
+          storyEditorSlides[activeSlideUploadIndex].bg = cdnUrl;
           renderStoryEditorSlides();
-          showToast('Slide Image Uploaded', `Image set for Slide #${activeSlideUploadIndex + 1}.`);
+          showToast('Slide Image Uploaded', `Slide #${activeSlideUploadIndex + 1} uploaded to ImageKit CDN.`);
         }
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        showToast('Upload Error', err.message || 'ImageKit upload failed.');
+      }
     }
 
     function triggerSlideDeviceUpload(index) {
@@ -12835,41 +12856,43 @@ https://www.gudtree.in/the-modi-doctrine-redefining-indias-global-economic-power
       showToast('Logo Preset Applied', url ? 'Custom graphic logo selected.' : 'Default emblem badge active.');
     }
 
-    function handleSettingsLogoUpload(event) {
+    async function handleSettingsLogoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        document.getElementById('setting-logo-url').value = dataUrl;
+      try {
+        showToast('Uploading Logo...', 'Compressing & uploading to ImageKit CDN.');
+        const cdnUrl = await uploadCompressedToImageKit(file, '/gudtree-brand');
+        document.getElementById('setting-logo-url').value = cdnUrl;
         document.getElementById('logo-type-image').checked = true;
         updateLogoLivePreview();
         saveAllSiteSettings(false);
-        showToast('Logo Uploaded Successfully', file.name);
-      };
-      reader.readAsDataURL(file);
+        showToast('Logo Uploaded to ImageKit', file.name);
+      } catch (err) {
+        showToast('Upload Error', err.message || 'ImageKit upload failed.');
+      }
       event.target.value = '';
     }
 
-    function handleSettingsFaviconUpload(event) {
+    async function handleSettingsFaviconUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
+      try {
+        showToast('Uploading Favicon...', 'Compressing & uploading to ImageKit CDN.');
+        const cdnUrl = await uploadCompressedToImageKit(file, '/gudtree-brand');
         const input = document.getElementById('setting-favicon-url');
-        if (input) input.value = dataUrl;
-        siteSettings.faviconUrl = dataUrl;
+        if (input) input.value = cdnUrl;
+        siteSettings.faviconUrl = cdnUrl;
         try {
-          localStorage.setItem('gudtree_custom_favicon', dataUrl);
+          localStorage.setItem('gudtree_custom_favicon', cdnUrl);
           const bc = new BroadcastChannel('gudtree_config_channel');
-          bc.postMessage({ type: 'FAVICON_UPDATED', favicon: dataUrl });
+          bc.postMessage({ type: 'FAVICON_UPDATED', favicon: cdnUrl });
         } catch (err) { }
         updateFaviconLivePreview();
         saveAllSiteSettings(false);
         showToast('Favicon Uploaded & Live ✨', file.name);
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        showToast('Upload Error', err.message || 'ImageKit upload failed.');
+      }
       event.target.value = '';
     }
 

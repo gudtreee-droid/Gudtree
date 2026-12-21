@@ -284,16 +284,40 @@ export async function overlaySingleDBArticle(slug: string, baseArticle: Article 
   }
 }
 
+async function uploadInlineImagesInHtml(html: string, slugBase: string): Promise<string> {
+  if (!html || !html.includes('data:image/')) return html;
+  const regex = /src=["'](data:image\/([a-z0-9+.-]+);base64,[^"']+)["']/gi;
+  const matches = [...html.matchAll(regex)];
+  if (matches.length === 0) return html;
+
+  let updated = html;
+  let idx = 0;
+  for (const m of matches) {
+    const fullDataUri = m[1];
+    const ext = (m[2] || 'jpg').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+    idx += 1;
+    const uploaded = await uploadImage(fullDataUri, `${slugBase}-inline-${idx}.${ext}`, '/gudtree-articles');
+    if (uploaded.success && uploaded.url) {
+      updated = updated.replace(fullDataUri, uploaded.url);
+    }
+  }
+  return updated;
+}
+
 export async function upsertArticleInDB(article: Article): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
   try {
+    const slugBase = (article.slug || article.id || `article-${Date.now()}`).slice(0, 60);
     let resolvedArticle = article;
     if (article.image && article.image.startsWith('data:image/')) {
-      const slugBase = (article.slug || article.id || `article-${Date.now()}`).slice(0, 60);
-      const uploaded = await uploadImage(article.image, `${slugBase}.jpg`, '/gudtree-articles');
+      const uploaded = await uploadImage(article.image, `${slugBase}.webp`, '/gudtree-articles');
       if (uploaded.success && uploaded.url) {
-        resolvedArticle = { ...article, image: `${uploaded.url}?tr=w-1200,q-80,f-auto` };
+        resolvedArticle = { ...resolvedArticle, image: uploaded.url };
       }
+    }
+    if (resolvedArticle.content && resolvedArticle.content.includes('data:image/')) {
+      const cleanedContent = await uploadInlineImagesInHtml(resolvedArticle.content, slugBase);
+      resolvedArticle = { ...resolvedArticle, content: cleanedContent };
     }
     const row = mapArticleToRow(resolvedArticle);
     const { error } = await supabaseAdmin
