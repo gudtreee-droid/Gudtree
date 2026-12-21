@@ -3,8 +3,10 @@ import { Metadata } from 'next';
 import { CATEGORIES, getCategorySlug } from '@/data/categories';
 import { getCategorySeo } from '@/data/categorySeo';
 import { getArticleSummaries, getCategories, getSiteConfig } from '@/data/db';
-import { getArticlesFromDB } from '@/lib/supabaseService';
+import { overlayDBArticles } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
+
+export const revalidate = 60;
 import { getBlogUrl } from '@/lib/blogUrl';
 import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 import GudTreeCategoryPageView from '@/components/gudtree/GudTreeCategoryPageView';
@@ -63,10 +65,10 @@ export default async function CategorySlugPage({ params }: CategoryPageProps) {
   );
   const catName = catObj?.name || catSlug.charAt(0).toUpperCase() + catSlug.slice(1);
 
-  const dbArticles = await getArticlesFromDB();
-  const rawArticles =
-    dbArticles && dbArticles.length > 0 ? dbArticles : getArticleSummaries();
-  const allArticles = rawArticles.map(stripArticleForCard);
+  const rawArticles = await overlayDBArticles(getArticleSummaries());
+  const allArticles = rawArticles
+    .filter((a) => (a.status || 'Published').toLowerCase() === 'published')
+    .map(stripArticleForCard);
   const categories = getCategories();
   const normCat = normalizeCatKey(catSlug);
 

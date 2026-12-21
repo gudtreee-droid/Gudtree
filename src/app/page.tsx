@@ -1,8 +1,10 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { getArticleSummaries } from '@/data/db';
-import { getArticlesFromDB } from '@/lib/supabaseService';
+import { overlayDBArticles } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
+
+export const revalidate = 60;
 import { BLOG_SHELF_TABS } from '@/data/blogShelfTabs';
 import { getSiteBaseUrl } from '@/lib/siteUrl';
 import GudTreeHomeView from '@/components/gudtree/GudTreeHomeView';
@@ -88,9 +90,8 @@ function selectInitialHomeArticles(allArticles: Article[]): Article[] {
 }
 
 export default async function HomePage() {
-  const dbArticles = await getArticlesFromDB();
-  const rawArticles =
-    dbArticles && dbArticles.length > 0 ? dbArticles : getArticleSummaries();
+  const rawArticles = (await overlayDBArticles(getArticleSummaries()))
+    .filter((a) => (a.status || 'Published').toLowerCase() === 'published');
   const slimArticles = selectInitialHomeArticles(rawArticles).map(stripArticleForCard);
 
   return (

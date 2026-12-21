@@ -23,22 +23,22 @@
   },
   "contact": {
     "email": "contact@gudtree.in",
-    "phone": "+91 98765 43210",
+    "phone": "",
     "logo": "/images/gudtree-logo.png",
     "logoLight": "/images/gudtree-logo.png",
     "logoDark": "/images/gudtree-logo.png",
     "favicon": "/favicon.ico",
     "addressNY": {
-      "title": "Editorial Desk",
-      "street": "Cyber City, DLF Phase 2",
-      "city": "Gurugram, Haryana",
-      "country": "India"
+      "title": "",
+      "street": "",
+      "city": "",
+      "country": ""
     },
     "addressLondon": {
-      "title": "Nutrition Research Lab",
-      "street": "Koramangala 4th Block",
-      "city": "Bengaluru, Karnataka",
-      "country": "India"
+      "title": "",
+      "street": "",
+      "city": "",
+      "country": ""
     }
   },
   "copyright": "© 2026 GudTree. All Rights Reserved."

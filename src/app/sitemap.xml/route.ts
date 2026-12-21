@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getArticles, getCategories } from '@/data/db';
-import { getArticlesFromDB } from '@/lib/supabaseService';
+import { overlayDBArticles } from '@/lib/supabaseService';
 import { getBlogUrl } from '@/lib/blogUrl';
 import { getSiteBaseUrl } from '@/lib/siteUrl';
 import { FOCUS_SLUGS } from '@/data/focusPagesData';
@@ -26,8 +26,7 @@ function toIsoDate(raw?: string, fallback = '2026-11-25T00:00:00.000Z'): string 
 export async function GET() {
   const baseUrl = getSiteBaseUrl();
 
-  const dbArticles = await getArticlesFromDB().catch(() => null);
-  const articles = dbArticles && dbArticles.length > 0 ? dbArticles : getArticles();
+  const articles = await overlayDBArticles(getArticles()).catch(() => getArticles());
   const categories = getCategories();
 
   const publishedArticles = articles.filter((article) => {

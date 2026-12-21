@@ -1,9 +1,12 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { getArticleSummaries, getCategories, getSiteConfig } from '@/data/db';
+import { overlayDBArticles } from '@/lib/supabaseService';
 import { stripArticleForCard } from '@/lib/articleSummary';
 import { getSiteBaseUrl } from '@/lib/articlePageHelpers';
 import GudTreeArchiveClient from '@/components/gudtree/GudTreeArchiveClient';
+
+export const revalidate = 60;
 
 export function generateMetadata(): Metadata {
   const siteConfig = getSiteConfig();
@@ -34,9 +37,12 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
   const siteConfig = getSiteConfig();
   const baseUrl = getSiteBaseUrl();
+  const allArticles = (await overlayDBArticles(getArticleSummaries()))
+    .filter((a) => (a.status || 'Published').toLowerCase() === 'published')
+    .map(stripArticleForCard);
 
   const pageTitle = `Clean Food & Snacking Blog | ${siteConfig.name}`;
   const pageDescription =
@@ -77,7 +83,7 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <GudTreeArchiveClient
-        initialArticles={getArticleSummaries().map(stripArticleForCard)}
+        initialArticles={allArticles}
         initialCategories={getCategories()}
       />
     </>

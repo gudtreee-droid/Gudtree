@@ -525,7 +525,7 @@ export async function saveSiteConfigInDB(config: any): Promise<boolean> {
 }
 
 // --- ADMIN SECURITY & AUTHENTICATION ---
-export const DEFAULT_ADMIN_PASSWORD = 'GudTree2026@';
+export const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 
 export async function getAdminPasswordFromDB(): Promise<string> {
   if (!isSupabaseConfigured) return DEFAULT_ADMIN_PASSWORD;
@@ -575,7 +575,7 @@ export async function saveAdminPasswordInDB(newPassword: string): Promise<{ succ
 
 export async function verifyAdminPasswordInDB(password: string): Promise<boolean> {
   const currentPass = await getAdminPasswordFromDB();
-  return password === currentPass || password === DEFAULT_ADMIN_PASSWORD;
+  return Boolean(currentPass && password === currentPass) || Boolean(DEFAULT_ADMIN_PASSWORD && password === DEFAULT_ADMIN_PASSWORD);
 }
 
 // --- DEEP WEBSITE & ARTICLE ANALYTICS ---

@@ -204,46 +204,6 @@ export default function ContactClient() {
                 </a>
               </div>
             </div>
-
-            {siteConfig.contact.phone && (
-              <div className="flex items-start gap-3 pt-3 border-t border-[#ADC3DE]/55">
-                <Phone className="w-4 h-4 text-[#102A56] mt-1" />
-                <div>
-                  <div className="text-[14px] font-semibold text-[#102A56]">Reader Line</div>
-                  <div className="text-[13px] text-[#666666]">{siteConfig.contact.phone}</div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="p-6 bg-[#DFE5D7]/60 border border-[#ADC3DE]/65 rounded-[24px]">
-            <div className="flex items-center gap-2 text-[#0944BA] text-[11px] font-bold uppercase tracking-[0.12em] mb-2">
-              <MapPin className="w-4 h-4 text-[#DA440D]" />
-              <span>Primary Desk</span>
-            </div>
-            <h4 className="sc-display-sm text-[17px] text-[#102A56]">
-              {siteConfig.contact.addressNY?.title || 'GudTree Editorial Studio'}
-            </h4>
-            <p className="text-[13px] text-[#666666] mt-1 leading-relaxed">
-              {siteConfig.contact.addressNY?.street}
-              <br />
-              {siteConfig.contact.addressNY?.city}, {siteConfig.contact.addressNY?.country}
-            </p>
-          </div>
-
-          <div className="p-6 bg-white border border-[#ADC3DE]/65 rounded-[24px]">
-            <div className="flex items-center gap-2 text-[#0944BA] text-[11px] font-bold uppercase tracking-[0.12em] mb-2">
-              <MapPin className="w-4 h-4 text-[#DA440D]" />
-              <span>Nutrition Review Lab</span>
-            </div>
-            <h4 className="sc-display-sm text-[17px] text-[#102A56]">
-              {siteConfig.contact.addressLondon?.title || 'Clean Label Advisory'}
-            </h4>
-            <p className="text-[13px] text-[#666666] mt-1 leading-relaxed">
-              {siteConfig.contact.addressLondon?.street}
-              <br />
-              {siteConfig.contact.addressLondon?.city}, {siteConfig.contact.addressLondon?.country}
-            </p>
           </div>
         </div>
       </div>

@@ -55,6 +55,32 @@ const nextConfig = {
         destination: '/desi-pantry/:slug',
         permanent: true,
       },
+      // 301 Redirection for legacy /hi/ URLs to live Hinglish/English canonical articles
+      {
+        source: '/hi/peanut-butter-fayde-nuksan-hindi',
+        destination: '/weight-protein/peanut-butter-healthy-hai-kya',
+        permanent: true,
+      },
+      {
+        source: '/hi/bournvita-healthy-hai-ya-nahi',
+        destination: '/kids-tiffin/bournvita-me-kitni-sugar-hoti-hai',
+        permanent: true,
+      },
+      {
+        source: '/hi/makhana-fayde-hindi',
+        destination: '/clean-snacks/makhana-khane-se-weight-badhta-hai-kya',
+        permanent: true,
+      },
+      {
+        source: '/hi/whey-protein-vs-sattu-hindi',
+        destination: '/weight-protein/whey-vs-desi-sattu-honest-digestion-audit',
+        permanent: true,
+      },
+      {
+        source: '/hi/priya-4pm-protein-routine',
+        destination: '/clean-snacks/priya-4pm-laptop-fight-chai-biscuit-lethargy-swaps',
+        permanent: true,
+      },
       {
         source: '/market-analysis',
         destination: '/',

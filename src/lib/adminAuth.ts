@@ -1,12 +1,13 @@
 import crypto from 'crypto';
 import { getAdminPasswordFromDB } from './supabaseService';
 
-// Fallback configuration if not provided in environment
-const DEFAULT_USERNAME = process.env.ADMIN_USERNAME || 'Gudtree';
-const DEFAULT_PASSWORD = process.env.ADMIN_PASSWORD || 'Gudtree2019@';
+// Credentials must be configured via environment variables or Supabase site_settings
+const DEFAULT_USERNAME = process.env.ADMIN_USERNAME || '';
+const DEFAULT_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const JWT_SECRET =
   process.env.ADMIN_JWT_SECRET ||
-  '9126933069cfcc8fa80e7fd9cf18f5ec0cc020dfd94373d1a49a28ebdfb59c84';
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  crypto.randomBytes(32).toString('hex');
 
 export const ADMIN_COOKIE_NAME = 'gt_admin_session';
 
@@ -154,17 +155,16 @@ export async function verifyAdminCredentials(
   const cleanPass = pass.trim();
 
   // Allowed admin usernames
-  const allowedUsers = new Set([
-    DEFAULT_USERNAME.toLowerCase(),
-    'gudtree',
-  ]);
+  const allowedUsers = new Set(
+    [DEFAULT_USERNAME.toLowerCase(), 'gudtree'].filter(Boolean)
+  );
 
   if (!allowedUsers.has(cleanUser)) {
     return { success: false, error: 'Invalid credentials' };
   }
 
   // 1. Check against Environment Variable password
-  if (safeCompareStrings(cleanPass, DEFAULT_PASSWORD)) {
+  if (DEFAULT_PASSWORD && safeCompareStrings(cleanPass, DEFAULT_PASSWORD)) {
     return { success: true };
   }
 
